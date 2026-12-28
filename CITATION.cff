@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using the note, code or data."
+type: software
+title: "Decision boundaries under linear compression"
+version: "1.0.0"
+date-released: 2026-12-28
+authors:
+  - family-names: "Guimarães"
+    given-names: "Gabriel Magalhães Nunes"
+    orcid: "https://orcid.org/0000-0001-6289-2233"
+license: CC-BY-4.0
+repository-code: "https://github.com/gabrielguimaraessani/decision-boundaries-linear-compression"
+keywords:
+  - "decision boundaries"
+  - "linear compression"
+  - "rational activations"
+  - "minimax regret"
+  - "model compression"
+  - "knowledge distillation"
+  - "reproducible research"
+abstract: "How much of a classifier's decisions can be preserved when its input is seen through a small number of linear measurements? This note separates three questions. For exact agreement, a finite tree of proper rational tests must retain a full-width comparison under independence assumptions. At a regular binary crossing, with m further fixed measurements, even an arbitrary deterministic decoder cannot improve the leading worst-case regret of a centered sum of m signed squares, and the best split of signs depends on the budget. Finite certificates on 478 boxes and a distinct empirical study of hidden-block compression in 15 trained ReLU networks on scikit-learn Digits complete the evidence. The archive includes the English preprint, proofs, certificates, verification code, data and trained models."
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: "Guimarães"
+      given-names: "Gabriel Magalhães Nunes"
+      orcid: "https://orcid.org/0000-0001-6289-2233"
+  title: "Decision boundaries under linear compression"
+  year: 2026
+  version: "1.0.0"
+  notes: "Research note with reproducible experiments."
+  url: "https://github.com/gabrielguimaraessani/decision-boundaries-linear-compression"
+references:
+  - type: unpublished
+    authors:
+      - family-names: "Guimarães"
+        given-names: "Gabriel Magalhães Nunes"
+    title: "Input Rank and Activation Degree in Rational Network Compression"
+    year: 2026
+    version: "1.0.0"
+    doi: "10.5281/zenodo.25727470"
+  - type: unpublished
+    authors:
+      - family-names: "Guimarães"
+        given-names: "Gabriel Magalhães Nunes"
+    title: "Ordered differences and neural compression"
+    year: 2026
+    version: "1.0.0"
+    doi: "10.5281/zenodo.25728463"

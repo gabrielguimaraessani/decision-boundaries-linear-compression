@@ -1,0 +1,350 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,graphicx,booktabs,xcolor,fancyhdr,hyperref}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=23mm,headheight=15pt]{geometry}
+\definecolor{navy}{HTML}{142E47}
+\definecolor{teal}{HTML}{00796D}
+\definecolor{muted}{HTML}{486379}
+\definecolor{light}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal,pdftitle={Decision boundaries under linear compression},pdfauthor={Gabriel Magalhães Nunes Guimarães}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{navy}Decision boundaries under linear compression}
+\fancyhead[R]{\sffamily\small\color{teal}Research note\quad/\quad 28 December 2026}
+\fancyfoot[L]{\sffamily\small\color{muted}Preprint\quad$\cdot$\quad Version 1.0.0}
+\fancyfoot[R]{\sffamily\color{navy}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\titlep}[2]{\clearpage{\color{teal}\sffamily\bfseries\small #1}\par\vspace{1pt}{\color{navy}\sffamily\bfseries\fontsize{19}{22}\selectfont #2\par}\vspace{5pt}}
+\newcommand{\subt}[1]{\par\vspace{3pt}{\color{teal}\sffamily\bfseries #1}\par\nopagebreak}
+\newcommand{\boxtext}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{navy}#1}}\endgroup\par}
+\newcommand{\R}{\mathbb R}
+\newcommand{\m}[1]{\lVert #1\rVert_\infty}
+\newcommand{\fig}[1]{\par\noindent\includegraphics[width=\linewidth]{../figures/#1.pdf}\par}
+\begin{document}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\code}[1]{\texttt{\small\detokenize{#1}}}
+\titlep{RESEARCH NOTE \quad / \quad 01}{Decision boundaries under linear compression}
+{\large\sffamily\color{muted}Exact rigidity, sharp local regret and hidden-layer distillation}
+\par\vspace{2pt}
+{\sffamily\small\color{muted}Gabriel Magalhães Nunes Guimarães\quad$\cdot$\quad ORCID \href{https://orcid.org/0000-0001-6289-2233}{0000-0001-6289-2233}\quad$\cdot$\quad Version 1.0.0}
+
+\subt{How many projections are enough?}
+Suppose a classifier sees its input through a small number of linear measurements. We ask how much of the teacher's decision it can preserve and how the answer changes if one requires exact agreement. Three different experiments are needed because exact functional equality, worst-case loss over a neighborhood and agreement on a test set have different quantifiers.
+
+\boxtext{\textbf{Main mathematical result.} At a regular binary crossing, one measurement captures the normal direction to leading order. With $m$ more fixed measurements, even an arbitrary deterministic decoder cannot improve the leading worst-case regret of a carefully centered sum of $m$ signed squares. The best split of signs depends on the budget.}
+
+\subt{Results at a glance}
+\begin{tabular}{@{}p{.23\linewidth}p{.71\linewidth}@{}}
+\toprule
+Setting & Conclusion and scope\\ \midrule
+Exact decisions & A finite tree of proper rational tests must retain a full-width comparison under independence assumptions. A zero bias changes the minimum polynomial degree.\\[4pt]
+Shrinking balls & The sharp coefficient is half the length of the shortest interval containing zero and all but $m$ eigenvalues of the tangential half Hessian.\\[4pt]
+Several budgets & The optimal ordering of eigendirections can be computed by dynamic programming. A factor of two relative to independent budgets is unavoidable in the worst case.\\[4pt]
+Finite boxes & Opposing sphere certificates force ten positive and ten negative directions at sufficiently low regret in each of 478 cases. Two signed squares beat all semidefinite contrasts on 110 specified subsets.\\[4pt]
+Hidden blocks & Fifteen trained ReLU networks admit a compact approximation with 26 label changes in 5,400 paired comparisons and median $6.81\times$ acceleration. A longer refit reduces changes to 15 at the same size.\\
+\bottomrule
+\end{tabular}
+
+\subt{How to read the evidence}
+The local argument is proved on pages 3--5. Page 2 gives the algebraic statements and proof outline, with a complete argument in the supplement. Pages 6--8 separate floating-point spectra from finite bounds. Pages 9--12 report a distinct experiment on trained networks. All numerical results use the small Digits dataset [6]. The paper claims neither priority nor external validation.
+
+\titlep{EXACT DECISIONS \quad / \quad 02}{When rational comparisons must keep their width}
+Let $g=F_a-F_b=d+\sum_{i=1}^n f_i(t_i)$, $t_i=a_i^\top x+b_i$. Each $f_i=Q_i/D_i$ is nonconstant, reduced, strictly proper, with real coefficients, monic denominator and no real pole. On a real open ball, both classes beat all others and each wins strictly somewhere. A finite sign tree has fixed output labels at its leaves. Exactness means agreement at every unique winner.
+
+\subt{Polynomial degree}
+Let $M=\sum_i\deg D_i$ and $r=\min_i(\deg D_i-\deg Q_i)$. For $n\ge3$ with every set of at most four directions independent, the polynomial
+\[
+ P=d\prod_i D_i(t_i)+\sum_i Q_i(t_i)\prod_{j\ne i}D_j(t_j)
+\]
+is absolutely irreducible. Some nonzero polynomial test in any exact polynomial sign tree must contain $P$ as a factor. The degree of $P$, also the minimum possible maximum test degree, is $M$ for $d\ne0$ and $M-r$ for $d=0$.
+
+\textit{Proof outline.} At intersections of three independent pole hyperplanes the lowest weighted form, up to a Laurent monomial and inversion, is a diagonal sum of three powers. Eisenstein's criterion gives irreducibility. Linking the three pairs across all triples produces a common factor. The remaining factor restricts to a constant on each pole hyperplane. Leading coefficients along directions parallel to that hyperplane force invariance in those directions, hence constancy. At zero bias the slowest decaying terms cannot cancel identically at infinity because their leading fractions have distinct poles. Finally translate a segment joining opposite winners. If the product of nonzero tests were coprime to $P$, a cleared B\'ezout identity in the segment parameter would contradict the common zeros on this open family of segments.
+
+\subt{Rational direction count}
+For $n\ge5$ with every five directions independent, suppose every test is a constant plus a sum of strictly proper rational profiles of affine forms without real poles. Some test needs at least $n$ distinct direction lines after merging parallel terms. If each uses at most $n$, a test is a nonzero scalar multiple of $g$. In the supplement, restricting to pairs of poles forces incidences among the lines. A counting argument recovers all teacher lines. Differentiating the zero relations on overlapping triples gives the common scalar, including when the bias vanishes.
+
+\boxtext{\textbf{Example.} With $f_i(t)=(-1)^i/(1+t^2)^i$ on six independent coordinates and $d=0$, the origin is a tie. Moving coordinate one or two gives opposite winners. Here $M=42$, $r=2$. The minimum polynomial degree is 40 and the minimum rational width is six.}
+
+See \code{rig_new/RIGIDITY-EXTENSION.md} for the full proof. These restrictions concern test syntax, with no implication for the instruction count of a general circuit.
+
+\titlep{LOCAL MINIMAX LAW \quad / \quad 03}{What arbitrary decoders can recover}
+Translate the crossing to zero in $\R^{d+1}$. Let $g$ be $C^3$ nearby, $g(0)=0$, $\nabla g(0)=\gamma n$, $\gamma>0$, $\norm n=1$. The two labels have strictly higher teacher scores than every other class at the crossing. We study a binary replacement. Positive $g$ means label $+$, negative $g$ means $-$. Write the input $u+s n$ with $u\perp n$, and let $H$ be \emph{half} the Hessian of $g$ restricted to $n^\perp$. Write $Q(u)=u^\top H u$. List the positive eigenvalues $\lambda_i$ and the absolute negative eigenvalues $\mu_i$ in decreasing order, padding both by zeros.
+
+For a decision $D$, define its loss as $|g|$ on wrong signs and zero elsewhere, including teacher ties. Let $R_m(h)$ be the infimum of the supremum loss on the closed Euclidean ball of radius $h$, over arbitrary deterministic binary functions of at most $m+1$ nonadaptive affine measurements. Both measurements and decoder may depend on $h$.
+
+\boxtext{\textbf{Theorem 1.} For fixed $m\ge0$ and $h\downarrow0$,
+\[
+R_m(h)=C_m h^2+O(h^3),\qquad
+C_m=\frac12\min_{p+q=m}\{\lambda_{p+1}+\mu_{q+1}\}.
+\]
+The same expansion holds for one affine comparison plus $m$ signed squares of affine forms, with a fixed tie priority. Thus an arbitrary nonlinear decoder has no advantage at this order.}
+
+\subt{Upper bound and explicit replacement}
+Fix a minimizing split $(p,q)$ and abbreviate $\lambda=\lambda_{p+1}$ and $\mu=\mu_{q+1}$. Retain the leading $p$ positive and $q$ negative eigendirections in $H_{pq}$. Use the sign of
+\[
+ \widehat g_h(u,s)=\gamma s+u^\top H_{pq}u+\tfrac12(\lambda-\mu)h^2 .
+\]
+The required measurements are the normal and at most $m$ tangent coordinates. On the ball both scores equal $\gamma s+O(h^2)$, so a disagreement requires $|s|=O(h^2)$. There Taylor's formula gives
+\[
+ g(u+s n)=\gamma s+Q(u)+O(h^3),
+\]
+since mixed and pure normal second-order terms cost $O(h^3)$ or less. The omitted quadratic lies in $[-\mu h^2,\lambda h^2]$. The intercept centers this interval. On a wrong sign, $|g|\le |g-\widehat g_h|\le C_m h^2+O(h^3)$. This proves the upper bound in both classes.
+
+\subt{Why the intercept matters}
+At $m=0$, $C_0=(\lambda_1+\mu_1)/2$. For a positive semidefinite $H$, shifting the threshold halves the worst leading error of the unshifted tangent comparison when $\lambda_1>0$. Requiring the same intercept for all radii would change the admissible problem.
+
+\titlep{PROOF \quad / \quad 04}{A quadratic form on a measurement fiber}
+For a subspace $K\subset\R^d$ define
+\[
+ D(K)=\max\{Q(x)-Q(y):\norm x,\norm y\le1,\ x-y\in K\}.
+\]
+\textbf{Lemma.} If $\operatorname{codim} K\le m$, then $D(K)\ge2C_m$. Equality is attainable by discarding the selected eigendirections from $K$.
+
+\textit{Proof.} The assertion for $K=\{0\}$ is immediate. Fix a unit $w\in K$, $a=w^\top H w$, $A=|a|$, $b=\norm{Hw-aw}$. The largest difference along a chord parallel to $w$ is
+\[
+ L(w)=\begin{cases}2b& b\ge A,\\ (A^2+b^2)/A & b<A.\end{cases}
+\]
+Indeed take endpoints $z+(u\pm t)w$, $z\perp w$, $t\ge0$ and $\rho=|u|+t\le1$. Orient $z$ and choose the sign of $u$ to maximize the absolute difference. The maximum over $0\le t\le\rho\le1$ is that of
+$4t[A(\rho-t)+b\sqrt{1-\rho^2}]$. At fixed $t$ choose $\rho=\max(t,A/\sqrt{A^2+b^2})$ unless both vanish. The two pieces reduce to $4t(\sqrt{A^2+b^2}-At)$ and $4bt\sqrt{1-t^2}$. Their maxima give the displayed formula.
+
+Set $r=D(K)/2$. Then $L(w)\le2r$ is equivalent to
+\[
+ b^2+(A-r)_+^2\le r^2,\qquad
+ \min_{c\in[-r,r]} f_w(c)\le r^2,\quad f_w(c)=\norm{(H-cI)w}^2 .
+\]
+One center $c$ works for \emph{all} unit vectors of $K$. To see this, minimize $F(c)=\max_w f_w(c)$ on this interval. At a minimizer $c_*$ the active unit vectors are the unit sphere of the top eigenspace of the compression of $(H-c_*I)^2$ to $K$. Their derivatives $2(c_*-w^\top H w)$ fill an interval by the Rayleigh quotient. The right derivative of $F$ is their maximum, the left derivative their minimum, by compactness and the common quadratic remainder. Thus some active vector has derivative zero at an interior minimum, nonnegative at the left endpoint or nonpositive at the right. For that vector $c_*$ minimizes $f_w$, so $F(c_*)\le r^2$. A singleton interval is immediate.
+
+Consequently $[c_*-r,c_*+r]$ contains zero and all but at most $m$ eigenvalues. Otherwise the span of the outside eigenvectors meets $K$ nontrivially, contradicting the norm bound. The shortest such interval has length $\min_{p+q=m}(\lambda_{p+1}+\mu_{q+1})$. Conversely, take $K$ orthogonal to the retained eigenvectors. In a fiber the retained components agree, and the remaining gap is at most $\lambda_{p+1}+\mu_{q+1}$. \hfill$\square$
+
+{\small\color{muted}The lemma is closely related to optimal quadratic recovery [1]. The elementary proof here also specifies how to optimize the linear measurement space.}
+
+\titlep{PROOF \quad / \quad 05}{Why tilting the measurements does not help}
+Write points as $(u,s)$ in tangent and normal coordinates. Let $P$ be the linear part of the observations at a given radius and $N=\ker P$, with $\dim N\ge d-m$. If $C_m=0$, nonnegativity and the upper bound suffice. Otherwise $m<d$. All constants below depend only on the local teacher.
+
+\subt{A kernel far from the tangent plane}
+Take $A_2$ such that $|g(u,s)-\gamma s|\le A_2 h^2$ on the ball. Choose $B>(A_2+\norm H_{\op}+1)/\gamma$. If some unit $w\in N$ has $|\ip wn|>Bh$, the points $\pm hw$ produce equal measurements with opposite teacher labels. Both gaps exceed $(\norm H_{\op}+1)h^2$. This already proves the required lower bound, since $C_m\le\norm H_{\op}$.
+
+\subt{A kernel close to the tangent plane}
+Otherwise the tangent projection of $N$ is injective for small $h$. Its image $K$ has codimension at most $m$ in the tangent plane. The kernel is the graph of a linear functional $\ell$ on $K$, with
+\[
+ \norm{\ell}\le Bh/\sqrt{1-B^2h^2}\le 2Bh.
+\]
+Choose $x,y$ attaining $D(K)$ in the lemma. Let $\sigma\in\{-1,1\}$ satisfy $\sigma\ell(x-y)\ge0$. Put $t=h-Ch^3$ and $s=-h^2(Q(x)+Q(y))/(2\gamma)$, and form
+\[
+ X=\left(\sigma t x,s+\tfrac12\sigma t\ell(x-y)\right),\qquad
+ Y=\left(\sigma t y,s-\tfrac12\sigma t\ell(x-y)\right).
+\]
+The normal coordinates have magnitude at most $h^2(\norm H_{\op}/\gamma+2B)$. Any fixed $C>(\norm H_{\op}/\gamma+2B)^2/2$ places both points in the ball for sufficiently small $h$. Their difference belongs to $N$. The observations and thus the predicted labels coincide.
+
+By the Taylor expansion on this thin region, both $g(X)$ and $-g(Y)$ equal
+\[
+ \tfrac12 h^2 D(K)+\tfrac12\gamma\sigma t\ell(x-y)+O(h^3)
+ \ \ge\ C_m h^2-O(h^3).
+\]
+The inequality is uniform over the observations, including choices depending on $h$. One prediction must fail if the bound is positive. Taking the infimum proves Theorem 1. \hfill$\square$
+
+\boxtext{\textbf{Scope.} A polynomial, rational expression, lookup rule or neural decoder with the same fixed observations faces the same leading bound. Adaptive measurements, a finite discrete domain and average error under a data distribution pose different problems. The coefficient depends on the teacher logit scale.}
+
+\titlep{CHOOSING THE BUDGET \quad / \quad 06}{One ordered list or a new fit at every size?}
+With the positive and negative eigenvalues ordered within each sign, write $a_i=\lambda_{i+1}$, $b_j=\mu_{j+1}$ and $d_m=2C_m$. Consider storing a list of eigendirections and deploying its prefixes, with a new centering intercept allowed at each budget. For a given number of terms of either sign, using the largest ones of that sign minimizes the remaining range. Thus an ordering corresponds to a lattice path from $(0,0)$, incrementing either $i$ or $j$ at each step.
+
+\subt{Optimal order for the worst relative excess}
+Let $e_{ij}=(a_i+b_j)/d_{i+j}$, with $0/0=1$ and positive over zero infinite. The best path to $(i,j)$ has worst ratio
+\[
+ B_{ij}=\max\{e_{ij},\min(B_{i-1,j},B_{i,j-1})\}.
+\]
+Initialize the origin at one and disallow invalid predecessors. Minimize on $i+j=M$ for a chosen horizon $M$. The recurrence follows by splitting paths by their last step. Backtracking returns a list in $O(M^2)$ total time and space. Truncate the budgets once all nonzero terms are kept.
+
+\subt{Theorem 2. A sharp universal factor}
+Sorting by decreasing magnitude always yields ratio at most two. The largest remaining magnitude is the smallest possible under $m$ deletions. It is a lower bound for $d_m$, and the sum of the two residual extrema is at most twice that magnitude.
+
+Even with advance knowledge of both lists, no smaller factor works for every spectrum and horizon. Take $n$ positive eigenvalues equal to one and $n-1$ negative magnitudes $b_j=1-(j+1)/n$ for $0\le j\le n-2$, followed by zeros. Immediately before the last positive is taken, the path is at $(n-1,j)$. If $j=0$, removing all negative terms instead gives cost one, so the ratio is at least $2-1/n$. If $1\le j\le n-1$, the alternative $(n,j-1)$ costs $b_{j-1}$. Thus the ratio is at least
+\[
+ (1+b_j)/b_{j-1}=1+(1-1/n)/b_{j-1}\ \ge\ 2 .
+\]
+Any complete ordering reaches one such state. Let $n$ grow. These spectra are realized by the smooth contrast $s+Q(u)$. The lower example concerns nested eigendirection lists, with no assertion for arbitrary rotated measurement flags. \hfill$\square$
+
+\subt{Greedy marginal gains can be arbitrarily bad}
+With $a_0=a_1=1$, $a_2=0$, $b_0=\varepsilon$, $b_1=\varepsilon/2$, $b_2=0$, both greedy steps take a negative term. The resulting cost at budget two is one, while taking both positives costs $\varepsilon$. The ratio diverges as $\varepsilon\downarrow0$. This motivates optimizing the order explicitly.
+
+\titlep{EXPLORATORY MEASUREMENTS \quad / \quad 07}{Local spectra at 478 decision crossings}
+The earlier collection contains 20 frozen rational classifiers, four related sources at widths 32, 48, 64, 96 and 128. Each input is an $8\times8$ Digits image divided by 16. Each teacher uses $t=(xW+b)/2$, $f_i(t_i)=Q_i(t_i)/(1+t_i^2)^4$ and logits $fV+d$. We use the supplied parameters directly. Their original training histories are unavailable.
+
+Two clipped coordinate radii, $1/64$ and $1/128$, around each of 1,797 images give 71,880 model--radius--image cases. We analyzed one crossing per nonconstant case. These are related cases, including repeated centers. No frequencies here estimate population probabilities.
+
+\fig{local}
+{\small\color{muted}Left, relative coefficient $C_m/C_0$ after reselecting the signs for each budget. Right, the worst relative excess across budgets for each of three ordered lists. The vertical range ends at 85\%. The greedy maximum is 409\%.}
+
+\subt{One extra projection is not always the next one on the list}
+The median smallest $m$ reaching 10\% of $C_0$ is 11 (range 7--18), and 30 for 1\% (18--43). At $m=8$, all 478 selected splits use both signs. On the prefix range 0--24, 477 cases show a positive price for imposing a single order, with a numerical threshold of $10^{-8}$ in the ratio.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Worst excess for each case & Median & 90th percentile & Maximum\\ \midrule
+Best ordered list & 6.14\% & 10.53\% & 18.61\%\\
+Decreasing magnitude & 16.05\% & 31.77\% & 70.50\%\\
+Largest immediate gain & 21.80\% & 65.72\% & 409.48\%\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Numerical status.} We moved opposite-label points slightly inward, bisected 51 times, differentiated the rational profiles analytically and diagonalized the tangent restriction by QR and a symmetric eigensolver. Maximum computed tie residual was $1.25\,10^{-14}$ or less. The minimum third-class gap exceeded 0.087 and the minimum gradient norm exceeded 16.1. These binary64 spectra are descriptive. No finite radius of validity or exact eigenvalue count is inferred from them.
+
+\titlep{FINITE DOMAINS \quad / \quad 08}{Two squares can help and twenty can be necessary}
+For a predicted class $j$, loss is $\max_i F_i(x)-F_j(x)$. Consider one quadratic score difference $q=\widehat F_a-\widehat F_b$ with symmetric matrix $A$ and fixed tie priority. Suppose the teacher prefers $b$ at $c$ and $a$ throughout $c+Hz$, $\norm z=1$, by margins at least $\delta$ against all rivals. Here $H$ denotes a witness matrix with $k$ columns. Any replacement with worst loss below $\delta$ satisfies
+\[
+ 2z^\top H^\top AHz=q(c+Hz)+q(c-Hz)-2q(c)>0.
+\]
+One of the two label inequalities is strict even with ties. This forces at least $k$ positive eigenvalues. An opposite witness forces $k$ negative eigenvalues. With adaptive affine queries, the transcript at one center must use $k$ independent measurements, since a lower rank would leave an invisible radius.
+
+\fig{finite}
+{\small\color{muted}Left, counts above a fixed loss tolerance for each witness size. Right, each point compares two bounds on the same full-dimensional subset. The dashed line indicates equality.}
+
+For $k=10$ both witnesses were certified in all 478 boxes. The smaller margin per box has median $3.32\,10^{-6}$ and minimum about $3.27\,10^{-14}$. At a common tolerance of $10^{-6}$, 344 boxes force rank at least 20. At $10^{-5}$, 107 do. At $10^{-4}$, 208 boxes force rank at least four by $k=2$. The integer checks bound Taylor remainders on entire surfaces.
+
+\subt{When precisely two signed squares suffice}
+In 110 of 446 boxes with two possible winners, normalized to $[-1,1]^{64}$, a test $t+g^\top y+(u^\top y)^2-(v^\top y)^2$ has upper loss $U$ strictly below a lower bound $L$ for every semidefinite quadratic contrast. The domain is the convex hull of four chord endpoints and $[-\rho,\rho]^{64}$. For \code{base_0_32}, image 1197, radius $1/64$, $\rho=5/8$, we obtained $U\le0.029479700178$ and $L\ge0.030963706981$. Thus two terms are necessary and sufficient there at tolerance 0.030. Quantized formulas are interpreted over the reals.
+
+The 110 cases split 57 and 53 by decreasing radius. The largest $\rho$ is $11/16$. None of the current upper bounds proves strict separation on an entire original box. The scale $\rho$ describes side lengths, whereas the guaranteed inner volume fraction is $\rho^{64}$.
+
+\titlep{INTERNAL ACTIVATIONS \quad / \quad 09}{Exactly how many hinges can be removed?}
+We trained a separate cohort of 15 dense ReLU classifiers on Digits [6]. Architecture $64\to128\to w\to128\to10$, $w\in\{256,512,1024\}$, five seeds per width. Let $h$ denote the vector after the first ReLU. We replace the intermediate preactivation
+\[
+ T(h)=\operatorname{ReLU}(hW_2+b_2)W_3+b_3 .
+\]
+The next ReLU and final linear readout are retained. The target for exactness in this section is the entire 128-dimensional function $T$ on the convex hull $\mathcal H$ of the 1,077 training activations for each network. Some points of this hull may be unreachable from valid inputs.
+
+\subt{A sharp count with a free affine term}
+Suppose every switching unit has a nonzero outgoing vector and no two switching hyperplanes coincide on the affine span of $\mathcal H$. A unit switches if its affine preactivation takes both strict signs. Then the minimum number of ReLU ridges for exact representation with an unrestricted affine bypass equals the number of switching units.
+
+\textit{Proof.} On the hull permanently inactive terms vanish and permanently active terms contribute to the affine map. Each switching hyperplane cuts the relative interior. Pick a point in that cut avoiding all noncoincident teacher and candidate hyperplanes, possible because there are only finitely many. Across the cut the original vector map has a nonzero derivative jump. A representation missing that hyperplane would be affine nearby. This proves necessity, and retaining the switching units proves sufficiency. In particular, a differentiable formula alone cannot match this map on the entire hull. Compare the exact shallow representation problem in [2]. \hfill$\square$
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Status on the 15 training hulls & Units & Share\\\midrule
+Both signs, exact hinge required & 7,279 & 81.24\%\\
+Always inactive & 1,545 & 17.24\%\\
+Always active, absorbed into affine part & 136 & 1.52\%\\\midrule
+Total & 8,960 & 100\%\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Numerical audit.} Two exact secants from three fit activations give distinct rational slope ratios for the restricted normals. The smallest absolute extremum of each preactivation exceeds $10^{-8}$. Using the stored binary32 parameters as exact numbers, magnitudes at most two, and $\gamma_j=ju/(1-ju)$ for binary64 unit roundoff $u$, the first dot-product error is bounded by $130\gamma_{129}$ and the second by $33282\gamma_{257}+256\cdot130\gamma_{129}<2\,10^{-9}$, with ample slack for underflow. The sign checks use the larger pad.
+
+Twenty units of constant sign on their training hulls reverse sign on a test activation. The count of removable hinges is therefore specific to the stated hull. Exact preservation of the final label is a separate requirement.
+
+\titlep{DISTILLATION \quad / \quad 10}{Measured trade-offs at equal storage}
+We used a fresh stratified split of 1,077 fit, 360 validation and 360 test images. The split is shared across all teachers. The test images were excluded from the fits in this experiment but occur in the earlier geometric census. The first and last affine layers, including biases, remain unchanged. For $z=hP+q$ we fit
+\[
+ \widehat T(h)=zU+\phi(z)C+b,\quad
+ \phi(t)\in\{t^2,\ |t|,\ t^2/(1+t^2)\}.
+\]
+Affine and small ReLU controls use $3r/2$ projections and a single output map, giving nearly the same parameter count as $r$ two-feature projections. The affine fit is reduced-rank ridge regression. Nonlinear fits start from a related SVD and optimize the projected features and readout jointly. See [3,4] for earlier block distillation and nonlinear low-rank approximation.
+
+\subt{Five families, 15 teachers and three budgets}
+The 225 primary fits use $r=12,24,48$. All 180 nonlinear fits reached the cap of 80 L-BFGS steps. We report the middle budget as an exploratory comparison. For each of the 15 teachers the square model minimized validation hidden error at this budget. The reported relative error is the median of $\norm{\widehat T-T}_F/\norm{T-\overline T_{\rm fit}}_F$ across models. Changes compare the final student and teacher classes.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Family at $r=24$ & Hidden error & Changes / 5,400 & Mean loss & Speedup\\\midrule
+Affine, 36 components & 5.46\% & 33 & 0.002562 & $6.72\times$\\
+Small ReLU, 36 units & 5.63\% & 34 & 0.002833 & $6.66\times$\\
+Rational & 5.33\% & 34 & 0.002403 & $6.12\times$\\
+Absolute value & 5.10\% & 30 & 0.001890 & $6.82\times$\\
+Square & 4.97\% & 26 & 0.001679 & $6.81\times$\\\bottomrule
+\end{tabular}
+\end{center}
+For the square student, 5,274 of 5,400 predictions matched ground truth versus 5,281 for the teachers, or 97.67\% versus 97.80\%. The affine students got 5,277 correct. Agreement with teachers and accuracy can rank fits differently. Worst observed square loss was 1.1264. No inference about uniform loss on unobserved inputs follows from the averages.
+
+\subt{How uncertain is the difference?}
+We resampled the 360 test images 20,000 times, retaining the full 15-model vector per image. The square minus affine change rate was $-0.130$ percentage points, with descriptive 95\% percentile interval $[-0.278,+0.019]$. The mean logit loss difference was $-0.000883$ with interval $[-0.001774,-0.000116]$. The latter is favorable to squares. The former includes a tie. These intervals are conditional on the fitted networks and exploratory choices, with no multiplicity adjustment.
+
+\titlep{CPU AND STRESS TESTS \quad / \quad 11}{What the speedup measures}
+\fig{cpu}
+{\small\color{muted}Left, per-width medians of paired end-to-end speedups for square replacements. Right, the fraction of changed labels at $r=24$ under additive noise and a one-pixel shift. Results on this page refer to the original 80-step comparison.}
+
+\subt{Full models, including the unchanged layers}
+The 15 dense models use 9,795,160 bytes of binary32 parameters in total. At $r=24$ the students use 1,138,680 bytes, or 75,912 each. This is a pooled 88.38\% reduction in weight and bias storage. It excludes the executable, work buffers and interpreter.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$r$ & Bytes saved & Hidden error & Test changes & Median speedup\\\midrule
+12 & 91.21\% & 5.79\% & 27 & $7.84\times$\\
+24 & 88.38\% & 4.97\% & 26 & $6.81\times$\\
+48 & 82.72\% & 4.73\% & 31 & $4.86\times$\\\bottomrule
+\end{tabular}
+\end{center}
+A specialized C++17 implementation evaluated one input at a time on one pinned AMD EPYC 9V74 thread. Both paths used GCC 14.2, \code{-O3}, native vector instructions, a 512-bit preference and fast contraction. We timed loops over two traversals of 360 images, seven measured rounds after warm-up under three permutations. The statistic is the median over 15 ratios of per-model median times. At $r=24$ the interquartile range was $3.66$--$14.38\times$. All 15 were faster. This measures hot serial inference on this implementation. No GPU, quantized runtime or optimized batched library was benchmarked.
+
+\subt{A one-pixel shift is a material failure mode}
+Gaussian input noise with standard deviation 0.08 and clipping gave 28 changes for squares and 23 for absolute values. Shifting one column to the right with zero padding gave 370 for squares (6.85\%) versus 375 for affine. Under that shift the teacher itself fell to 2,771 correct of 5,400 (51.31\%). The affine replacement's hidden error was lower than the square model's, 11.24\% versus 11.46\%. A small unshifted discrepancy does not protect against distribution shift.
+
+\titlep{LONGER FITS \quad / \quad 12}{More offline work at fixed inference size}
+After observing that all nonlinear fits reached 80 iterations, we repeated only the $r=24$ quadratic fits with five iteration caps, keeping the initialization and objective fixed. This is an exploratory follow-up. All 15 teachers attained their lowest validation hidden error at 5,120 steps. Validation label counts favored 1,280 steps in aggregate.
+
+\fig{refit}
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+Steps & Solve time & Test changes & Test error$^\ast$ & Noise changes & Shift changes\\\midrule
+20 & 0.064 s & 34 & 5.16\% & 30 & 365\\
+80 & 0.238 s & 26 & 4.97\% & 28 & 370\\
+320 & 0.928 s & 22 & 4.52\% & 21 & 344\\
+1,280 & 3.395 s & 18 & 3.65\% & 17 & 226\\
+5,120 & 14.077 s & 15 & 3.48\% & 17 & 219\\\bottomrule
+\end{tabular}
+\end{center}
+{\small\color{muted}$^\ast$Median relative hidden error. Solve time is the median per model in a three-worker refit, excluding data preparation, whitening and teacher training. Each changes column uses 5,400 comparisons.}
+
+\subt{What changed at 5,120 steps?}
+Fifteen disagreements (0.278\%) involved nine distinct test images. Eight changed from correct to wrong, six from wrong to correct, and one changed the wrong label. Accuracy was 5,279/5,400 versus 5,281/5,400. Mean teacher loss was 0.000877 and its maximum was 0.7713. The shift discrepancy remained 219/5,400 (4.06\%). All fit labels were reproduced at every tested cap.
+
+The image bootstrap for changes versus the 80-step square model gave $-0.204$ percentage points, 95\% interval $[-0.463,+0.019]$. Versus the reduced-rank affine control it gave $-0.333$ $[-0.611,-0.111]$. Neither comparison establishes improved accuracy. Equal fitting effort across nonlinear families was tested only at 80 steps.
+
+A separate compiled timing run for the selected refits gave $6.49\times$ median acceleration (quartiles $3.59$, $13.65$), alternating the teacher and student over 21 rounds of three test traversals. The executable and parameter layout were unchanged. The timing difference between runs does not identify a cost of extra optimizer steps at inference.
+
+\titlep{MATHEMATICAL SUPPLEMENT \quad / \quad 13}{Fixed signs and finite controls}
+\subt{When the two inertia budgets are prescribed}
+Fix label orientation and at most $p$ positive and $q$ negative squares, plus an affine part. The leading coefficient on the shrinking ball is precisely $(\lambda_{p+1}+\mu_{q+1})/2$ even if this allocation is suboptimal. The upper construction is the one on page 3.
+
+For the lower bound put $\lambda=\lambda_{p+1}$, $\mu=\mu_{q+1}$, $s_0=(\mu-\lambda)h^2/(2\gamma)$, $t=\sqrt{h^2-s_0^2}$. If $\lambda>0$, choose a tangent unit vector $w$ among the first $p+1$ positive eigenvectors' span annihilating all $p$ positive candidate projections. At $(\pm tw,s_0)$ the teacher gap is at least $(\lambda+\mu)h^2/2-O(h^3)$. The candidate is concave along this chord. Correctly labeling both ends forces the positive label at its center. With $\mu>0$ a second, convex chord in the first $q+1$ negative directions similarly forces the negative label at that same center.
+
+If one omitted magnitude vanishes, the true label at the center supplies the other constraint with the same leading margin. If both vanish the upper bound is $O(h^3)$. This proves the assertion with fixed ties. If orientation is free, minimize also over the swapped budgets. Matching both inertia indices is necessary for $o(h^2)$ and sufficient for $O(h^3)$.
+
+\subt{A finite example with distinct scales}
+On a product of two unit Euclidean balls of dimensions $k,\ell$, take $g=a\norm u^2-b\norm v^2+c$, $a,b>0$. Among affine comparisons with up to $m$ signed squares, the exact minimax loss is the least of the available entries below.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}\toprule
+Available at & Attainable loss\\\midrule
+All budgets & $\max(0,\min(c+a,b-c))$ by a constant\\
+$m\ge k$ & $b/2$ by centering the omitted negative part\\
+$m\ge\ell$ & $a/2$ by centering the omitted positive part\\
+$m\ge k+\ell$ & $0$ by retaining both groups\\\bottomrule
+\end{tabular}
+\end{center}
+A missing positive direction yields a concave test chord with the other variable fixed. A missing negative direction yields a convex one. Optimizing over the fixed variable proves the matching lower bounds in \code{square_new/ASYMMETRIC.md}. For $(k,\ell,a,b,c)=(2,5,1,3/2,0)$ the losses are $1,3/4,1/2,0$ starting at $m=0,2,5,7$. The optimal choice changes from two positives to five negatives.
+
+\titlep{REPRODUCIBILITY \quad / \quad 14}{Audit trail and related work}
+\subt{What the verification scripts check}
+\code{verify_math.sh} rebuilds the input screen, rechecks crossing brackets, verifies dual directions and candidate classes, replays the integer chord and sphere checks, and regenerates the exact envelopes and two-square bounds from stored proposals. For scaled columns $A=W\operatorname{diag}(s)$ and integer functional rows $H$, $B=HA$ satisfies $5\max_{j\ne i}|B_{ij}|<|B_{ii}|$. Apply row $i$ to a proposed dependence involving at most six columns, choosing a largest absolute coefficient at $i$. The strict inequality rules it out. Thus 1,472 rows imply six-wise independence for 25,755,246,304 within-model subsets. All 900 contrasts retain the poles and have nonzero bias. The zero-bias case is analytical.
+
+\code{verify_spectra.sh} checks numerical derivatives, eigenspectra and budget tables by recomputation. \code{verify_internal.sh} checks hidden geometry, predictions, compiled counts and statistics. Its \code{--retrain} option refits the 15 teachers and all student families and iteration caps. Timing data are archived separately. A fresh timing run is hardware-dependent.
+
+\subt{Fitting details}
+Use stratified split seeds 31109 and 31110. The ReLU seeds are 11, 29, 47, 71 and 97. Adam runs 50 epochs with batch size 96, learning rate 0.002 and penalty 0.001. Center the hidden inputs and outputs on training data, then normalize targets by their pooled RMS. For input SVD $U\Sigma V^\top$ apply $V\sqrt N(\Sigma^2+I)^{-1/2}$ to obtain $X$. Initialize projection directions from the left singular vectors of $X^\top Y/N$. Initialize nonlinear output weights by ridge regression with penalty 0.2. Minimize $(\norm{E}_F^2+0.35\norm\theta^2)/(2N)$ in the normalized coordinates. The stored binary32 coefficients absorb the preprocessing.
+
+\subt{Selected references and scope}
+{\small
+[1] S. Foucart. \href{https://foucart.github.io/publi/OR_QuadraticQ_v3.pdf}{Worst-Case-Optimal Estimation of a Quadratic Form by Quadratic Functionals of its Linear Observations}, Theorem 2, author manuscript. This establishes optimal quadratic recovery for given linear observations on an ellipsoid. Our use concerns binary decisions, a smooth boundary and design of the observation space.
+
+[2] S. Dereich and S. Kassing. \href{https://doi.org/10.1016/j.neunet.2022.01.006}{On minimal representations of shallow ReLU networks}. Neural Networks 148 (2022). The hull calculation here permits a free affine term.
+
+[3] H. Wang, H. Zhao, X. Li and X. Tan. \href{https://doi.org/10.24963/ijcai.2018/384}{Progressive Blockwise Knowledge Distillation for Neural Network Acceleration}. IJCAI (2018).
+
+[4] X. Zhang, J. Zou, X. Ming, K. He and J. Sun. \href{https://openaccess.thecvf.com/content_cvpr_2015/papers/Zhang_Efficient_and_Accurate_2015_CVPR_paper.pdf}{Efficient and Accurate Approximations of Nonlinear Convolutional Networks}. CVPR (2015).
+
+[5] V. Vla\v{c}i\'c and H. B\"olcskei. \href{https://arxiv.org/abs/2006.11727}{Affine symmetries and neural network identifiability}. Background on representation identifiability. The local tree results use separate hypotheses.
+
+[6] \href{https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html}{Scikit-learn, load\_digits}. The 1,797 examples are from the UCI optical recognition of handwritten digits dataset. The packaged scripts load them locally.
+}
+\end{document}

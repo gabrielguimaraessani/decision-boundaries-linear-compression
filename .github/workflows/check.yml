@@ -1,0 +1,68 @@
+name: Verify preprint and certificates
+"on":
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      MPLBACKEND: Agg
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the distributed files
+        run: sha256sum -c SHA256SUMS
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the compiler, PDF tools and LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends g++ poppler-utils texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended
+          g++ --version
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Replay the mathematical certificates
+        run: sh verify_math.sh
+      - name: Replay the numerical spectra and orderings
+        run: sh verify_spectra.sh
+      - name: Replay the network checks
+        run: sh verify_internal.sh
+      - name: Run the portable and compiled demos
+        run: |
+          python -B internal/portable.py
+          python -B internal/refined_demo.py
+      - name: Recompute the curvature and nested-order tables
+        run: |
+          python -B curvature.py
+          python -B nested.py
+      - name: Check the preprint PDF
+        run: |
+          pdfinfo decision-boundaries-linear-compression.pdf
+          pdfinfo decision-boundaries-linear-compression.pdf | grep -F 'Title:           Decision boundaries under linear compression'
+          pdfinfo decision-boundaries-linear-compression.pdf | grep -F 'Author:          Gabriel Magalhães Nunes Guimarães'
+          test "$(pdfinfo decision-boundaries-linear-compression.pdf | awk '/^Pages:/ {print $2}')" = "14"
+          if pdftotext decision-boundaries-linear-compression.pdf - | grep -F 'Working draft'; then exit 1; fi
+          pdftotext -layout -f 1 -l 1 decision-boundaries-linear-compression.pdf - | grep -F 'ORCID 0000-0001-6289-2233'
+      - name: Rebuild the figures and the preprint in a separate copy
+        run: |
+          rm -rf "$RUNNER_TEMP/rebuild"
+          cp -a . "$RUNNER_TEMP/rebuild"
+          cd "$RUNNER_TEMP/rebuild"
+          python -B figures.py
+          test "$(ls figures | wc -l)" = "4"
+          sh build-paper.sh
+          test "$(pdfinfo decision-boundaries-linear-compression.pdf | awk '/^Pages:/ {print $2}')" = "14"
+      - name: Confirm the checks left tracked files unchanged
+        run: |
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
