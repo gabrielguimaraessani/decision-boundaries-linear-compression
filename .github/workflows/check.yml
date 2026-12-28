@@ -27,7 +27,7 @@ jobs:
       - name: Install the compiler, PDF tools and LaTeX
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends g++ poppler-utils texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended
+          sudo apt-get install -y --no-install-recommends g++ poppler-utils texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended lmodern
           g++ --version
       - name: Install pinned dependencies
         run: python -m pip install -r requirements.txt
