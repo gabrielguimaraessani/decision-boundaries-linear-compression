@@ -6,6 +6,10 @@
 
 **Repository:** [https://github.com/gabrielguimaraessani/decision-boundaries-linear-compression](https://github.com/gabrielguimaraessani/decision-boundaries-linear-compression)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25728913.svg)](https://doi.org/10.5281/zenodo.25728913)
+
+This version (v1.0.0) is archived on Zenodo. Version DOI: [10.5281/zenodo.25728913](https://doi.org/10.5281/zenodo.25728913). Concept DOI (all versions): [10.5281/zenodo.25728912](https://doi.org/10.5281/zenodo.25728912). Zenodo record: https://zenodo.org/records/25728913
+
 This research archive accompanies the English preprint [decision-boundaries-linear-compression.pdf](decision-boundaries-linear-compression.pdf). The results are exploratory, and independent mathematical and experimental review is pending. No publication priority is asserted. The three lines of evidence answer different questions.
 
 1. **Exact algebraic rigidity.** See rig_new/RIGIDITY-EXTENSION.md for the full proof for heterogeneous proper rational profiles, arbitrary pole multiplicities and possibly zero contrast bias. The integer directions audit is in rig_new/verify.py. The model data themselves all have nonzero pairwise biases.
