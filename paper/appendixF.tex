@@ -1,0 +1,220 @@
+
+\titlep{APPENDIX F \quad / \quad PROOF SUPPLEMENT}{Higher-order loss near a smooth binary decision boundary}
+This appendix treats affine observations selected before the input is seen. They may depend on the radius. The decoder is an arbitrary deterministic function of those observations. All score gaps use the teacher's scale. The argument below is self-contained apart from the implicit function theorem, Taylor expansion, and elementary finite-dimensional linear algebra. No assertion of publication priority is made. It consolidates the proof supplement labeled Appendix F in the earlier working manuscript; the section and equation numbers below are internal to this appendix. In this appendix $D$ denotes the degree of a polynomial defining equation, or the dimension $d-m$ of a measurement kernel, and is unrelated to the spectral length $D$ of Appendix B.
+
+\section*{F.1. The setting}
+Let $g$ be a real teacher contrast, with $g(0)=0$ and $\nabla g(0)=\gamma n$ for a unit vector $n$ and $\gamma>0$. Write points as $(u,s)$ with tangent coordinates $u\in\R^d$ and normal coordinate $s$ along $n$. The teacher predicts the sign of $g$. The loss is $|g|$ on a wrong sign and zero otherwise, including at a teacher tie. For $0\le m\le d$, let $R_m(h)$ be the infimum over rules using at most $m+1$ scalar affine observations of the worst loss on the closed Euclidean ball of radius $h$. A decision at each observation value must be single-valued. The problem is binary.
+
+Fix $k\ge2$ and assume $g$ is $C^{k+1}$ near zero. Write the zero surface locally as $s=-F(u)/\gamma$. Then $F(0)=0$, $DF(0)=0$ and
+\[
+ F(u)=G_2(u)+G_3(u)+\cdots+G_k(u)+O(\|u\|^{k+1}),
+\]
+where each $G_j$ is a homogeneous polynomial of degree $j$, possibly zero. The $G_j$ are the Taylor terms of the scaled boundary graph, which may differ from the Taylor terms of $g(u,0)$.
+
+Define
+\[
+ N_1=\R^d,\qquad N_j=\{v\in N_{j-1}:D_vG_j\equiv0\},\qquad V_j=N_{j-1}\cap N_j^\perp,\qquad r_j=d-\dim N_j.
+\]
+Thus $N_j$ consists of the directions along which all terms through degree $j$ are constant. The orthogonal direct sum of $V_2,\ldots,V_j$ is $N_j^\perp$. Let $\Pi_K$ be orthogonal projection onto $K$. For a function $P$ on the tangent unit ball $B$ write
+\[
+ \operatorname{osc}_K(P)=\max_{\substack{x,y\in B\\ x-y\in K}}|P(x)-P(y)|.
+\]
+The maximum exists for the polynomials used below. A measurement fiber is the set of inputs that produce one and the same vector of observed values.
+
+\section*{F.2. Main theorem}
+Assume $r_{k-1}\le m$. For each $(d-m)$-dimensional $K\subseteq N_{k-1}$, each $b\in K$, and each collection $T_j:K\to V_j$ of linear maps for $2\le j<k$, put
+\[
+ P_{K,b,T}(x)=G_k(x)+\langle b,x\rangle+\sum_{j=2}^{k-1}DG_j(x)[T_j\Pi_Kx].
+\]
+\textbf{Theorem.} \emph{The following minimum is attained.}
+\[
+ \boxed{\,R_m(h)=h^kE_{m,k}+O(h^{k+1}),\qquad E_{m,k}=\frac12\min_{K,b,T}\operatorname{osc}_K(P_{K,b,T}).\,}
+\]
+The coefficient is positive precisely when $r_k>m$. One may set $T_j=0$ for all $j$ of parity different from $k$, and $b=0$ for even $k$.
+
+In particular, the leading order is the first degree at which the joint directional rank of the scaled boundary Taylor terms exceeds the available number of tangent observations. At order three a normal tilt can help. At order four a small rotation of an observed tangent coordinate into a previously invisible direction can help. The theorem optimizes the leading loss. It does not force the same measurement directions to work for several different budgets.
+
+For $k=2$ the hypothesis $r_1\le m$ holds automatically, and the theorem gives $R_m(h)=h^2E_{m,2}+O(h^3)$. Since $G_2=Q$ is the tangential half Hessian of Theorem 1 and parity removes the tilt $b$, this agrees with Theorem 1: $E_{m,2}=C_m$ when $m<\operatorname{rank} H$, and $E_{m,2}=0$ otherwise. Appendix B refines the case $m<\operatorname{rank} H$ by one further order.
+
+\section*{F.3. Proof}
+\subt{A. Reduction to a tilted fiber oscillation}
+For small $h$, integration along the normal gives
+\[
+ g(u,s)=a(u,s)\,(\gamma s+F(u)),\qquad
+ a(u,s)=\gamma^{-1}\int_0^1\partial_s g\bigl(u,-F(u)/\gamma+t(s+F(u)/\gamma)\bigr)\,dt=1+O(h)
+\]
+uniformly on the ball. Thus the signs agree, and worst losses for a fixed rule differ by a factor in $[1-Ch,1+Ch]$. It suffices to prove the result for the contrast $\gamma s+F(u)$, once its optimal loss is known to be $O(h^k)$. Such a bound follows by observing $s$ and $m$ tangent coordinates containing $N_{k-1}^\perp$, and using the exact terms $G_2,\ldots,G_{k-1}$ in the decoder.
+
+One can take exactly $m+1$ independent observations since extra measurements can be ignored. Only the common kernel $L_h$ of their linear parts matters for arbitrary decoders. Put $D=d-m$. The case $D=0$ is immediate by full observation, so suppose $D>0$. For the lower bound, it suffices to consider rules with loss at most $Ah^k$ for a constant $A$ larger than the previous upper bound coefficient. For example take a rule within $h^{k+1}$ of the infimum. All estimates below are uniform for this class.
+
+Choose $C_F$ with $\sup_{\|u\|\le h}|F(u)|\le C_Fh^2$. A unit kernel vector $(v,t)$ with $|t|>B_0h$, where $\gamma B_0>C_F+A$ and $h\le1$, would give identical observations at $\pm h(v,t)$ and opposite gaps both larger in magnitude than $Ah^k$. Consequently $L_h$ is the graph of $\ell_h:K_h\to\R$ on a tangent $D$-plane $K_h$, with $\|\ell_h\|\le2B_0h$ for sufficiently small $h$.
+
+For a graph kernel and $0<\rho\le h$, define
+\[
+ \Delta_h(\rho)=\max_{\substack{x,y\in B\\ x-y\in K_h}}\bigl|F(\rho x)-F(\rho y)+\gamma\rho\,\ell_h(x-y)\bigr|.
+\]
+Write $L$ for the infimum over decoders for this kernel on the ball, using the contrast $\gamma s+F(u)$. Then
+\begin{equation}
+ \tfrac12\Delta_h(h-C_0h^3)\le L\le\tfrac12\Delta_h(h)\tag{F.1}
+\end{equation}
+for a uniform $C_0$ and small $h$. For the upper bound take the sign of the midpoint of the extreme scores on each observation fiber intersected with the ball. The range of scores in a fiber is at most $\Delta_h(h)$ because the normal difference equals the corresponding $\ell_h$ difference. For the lower bound take $\rho=h-C_0h^3$, and for any admissible pair use tangent coordinates $\rho x,\rho y$ and normal coordinates
+\[
+ s_x=-\frac{F(\rho x)+F(\rho y)}{2\gamma}+\frac\rho2\ell_h(x-y),\qquad
+ s_y=-\frac{F(\rho x)+F(\rho y)}{2\gamma}-\frac\rho2\ell_h(x-y).
+\]
+These points have identical observations and opposite contrast values of the requested half-gap. Both normal coordinates have magnitude at most $(C_F/\gamma+2B_0)h^2$. A fixed $C_0>(C_F/\gamma+2B_0)^2/2$ places them inside the ball for all sufficiently small $h$. This proves (F.1).
+
+\subt{B. Quantitative constraints on near-optimal kernels}
+Use the smaller radius in (F.1). For an admissible $x,y$ and any $t\in[0,1]$ the pair $tx,ty$ is admissible. Taylor expansion yields
+\[
+ \gamma\rho\, t\ell_h(x-y)+\sum_{j=2}^{k}\rho^jt^j\bigl(G_j(x)-G_j(y)\bigr)=O(h^k)
+\]
+uniformly. Evaluate at $k$ distinct positive $t$'s in $[0,1]$. The invertible monomial matrix gives the same $O(h^k)$ bound for every coefficient. Since $\rho/h\to1$,
+\begin{equation}
+ \|\ell_h\|=O(h^{k-1}),\qquad \operatorname{osc}_{K_h}(G_j)=O(h^{k-j})\quad(2\le j<k).\tag{F.2}
+\end{equation}
+The linear estimate follows by taking $x$ a unit vector of $K_h$ and $y=0$.
+
+We record a useful elementary bound. For a polynomial $G$ of degree at most $k$ and unit $v\in K_h$,
+\begin{equation}
+ \sup_{\|z\|\le1/2}|D_vG(z)|\le c_k\operatorname{osc}_{K_h}(G).\tag{F.3}
+\end{equation}
+Indeed the polynomial in $t$ given by $G(z+tv)-G(z)$ is bounded by the oscillation on $[-1/2,1/2]$, and its linear coefficient is bounded by interpolation at a fixed grid. On $N_j^\perp$ the map $v\mapsto(D_vG_2,\ldots,D_vG_j)$ is injective. Compactness of the unit sphere there gives a bounded inverse on its image in the maximum of the norms in (F.3). Hence (F.2) implies
+\begin{equation}
+ \|\Pi_{N_j^\perp}|_{K_h}\|=O(h^{k-j})\qquad(2\le j<k).\tag{F.4}
+\end{equation}
+Let $K=\Pi_{N_{k-1}}K_h$. This is a $D$-plane for small $h$ by (F.4), and the inverse projection onto $K_h$ has norm at most two. For $k=2$ use $K=K_h$ directly. The orthogonal decomposition into the $V_j$ now gives a unique graph representation
+\[
+ K_h=\Bigl\{v+\sum_{j=2}^{k-1}h^{k-j}T_jv:v\in K\Bigr\},\qquad T_j:K\to V_j,\quad \|T_j\|=O(1).
+\]
+The bounds follow from (F.4) since $V_j\subset N_j^\perp$. Put
+\[
+ S_h=I+\sum_{j=2}^{k-1}h^{k-j}T_j\Pi_K,\qquad \gamma\,\ell_h(S_hv)=h^{k-1}\langle b,v\rangle\quad(v\in K).
+\]
+Here $S_h$ maps $K$ onto $K_h$, $\|b\|=O(1)$ by (F.2), and $S_h$ and its inverse differ from the identity by $O(h)$. The parameters $K,b,T$ constructed in this step may vary with $h$.
+
+\subt{C. Expansion in fixed-fiber coordinates}
+Conversely, any admissible bounded $K,b,T$ from the theorem defines $K_h$ and $\ell_h$ by the same formulas. For either radius $\rho$ in (F.1), write the comparison pair as $S_hx$, $S_hy$ with $x-y\in K$. The domain now uses $S_h^{-1}B$ in place of $B$. For $2\le j<k$, $G_j$ is invariant under translations by $N_j$, including the ranges of $T_i$ with $i>j$. The terms with $i<j$ have coefficient $O(h^{k-j+1})$. Thus on a fixed bounded domain
+\[
+ G_j(S_hx)=G_j(x)+h^{k-j}DG_j(x)[T_j\Pi_Kx]+O(h^{k-j+1}).
+\]
+The second-order Taylor remainder has the required order since $2(k-j)\ge k-j+1$. Also $G_j(x)=G_j(y)$ for $j<k$ and $G_k(S_hx)=G_k(x)+O(h)$. Using $\rho/h=1+O(h^2)$, the full signed difference in $\Delta_h(\rho)$ becomes
+\[
+ h^k\bigl(P_{K,b,T}(x)-P_{K,b,T}(y)\bigr)+O(h^{k+1}).
+\]
+The transformed ball contains $(1-ch)B$ and lies inside $(1+ch)B$. Dilating both points of a pair preserves their difference in $K$. The polynomials $P_{K,b,T}$ have uniformly bounded derivatives on the enlarged ball for bounded parameters. Replacing the transformed domain by $B$ therefore changes its oscillation by $O(h)$. This proves
+\begin{equation}
+ \Delta_h(\rho)=h^k\operatorname{osc}_K(P_{K,b,T})+O(h^{k+1}).\tag{F.5}
+\end{equation}
+For near-minimizing rules, the lower part of (F.1) and (F.5) give the asserted lower bound with the infimum over $K,b,T$. The converse construction gives the upper bound using a minimizing triple, whose existence is proved next. To implement its measurements, take the $m$ components of $\Pi_{K_h^\perp}u$ in an orthonormal basis, and the scalar $s-\ell_h(\Pi_{K_h}u)$. They have exactly the graph kernel used above.
+
+\subt{D. Attainment, positivity and parity}
+On any sublevel set of the oscillation of $P_{K,b,T}$, scaling pairs by $t$ and interpolating as in (F.2) bounds the oscillation of each homogeneous summand. This bounds $b$ directly. For $v\in K$, the directional derivative of the term of degree $j<k$, $j\ge2$, is exactly $DG_j(x)[T_jv]$ since $D_vG_j\equiv0$. By (F.3) this is bounded uniformly for unit $v$. The map $w\mapsto D_wG_j$ is injective on $V_j$, so $T_j$ is bounded in norm. These constants depend only on the fixed Taylor terms.
+
+View $K$ as its orthogonal projection and extend $T_j$ by zero on $K^\perp$. The constraints are closed, and the sublevel sets are bounded. Oscillation varies continuously: for converging planes of the same dimension one can transport a fixed orthonormal basis by orthogonal maps tending to the identity, transporting the entire feasible set of pairs. This also proves closedness of the sublevel sets and hence attainment.
+
+Zero oscillation implies $G_k(x)=G_k(y)$ whenever $x-y\in K$ by homogeneous interpolation. This gives $K\subseteq N_k$ by (F.3). Conversely if $r_k\le m$, choose $K\subseteq N_k$ of dimension $D$ and set all corrections to zero. This proves the positivity criterion.
+
+Finally, replacing $P(x)$ by $\bigl(P(x)+(-1)^kP(-x)\bigr)/2$ cannot increase its oscillation, by central symmetry and the triangle inequality. This removes precisely the terms of the other parity without affecting the leading term. Returning to $g$ by part A completes the proof.
+
+\section*{F.4. Special cases and examples}
+\subt{F.4.1. The cubic coefficient for a partly curved boundary}
+Let $H$ be half the tangential Hessian of $g$ at zero and $Q(u)=u^\top Hu$. Substitution of $s=-F(u)/\gamma$ gives $G_2=Q$ and
+\[
+ G_3(u)=\tfrac16D^3g(0)[u,u,u]-\frac{Q(u)}{\gamma}D^2g(0)[u,n].
+\]
+If $m\ge\operatorname{rank} H$, then $N_2=\ker H$ and parity removes the degree-two correction. Thus
+\[
+ E_{m,3}=\tfrac12\min_{\substack{K\subseteq\ker H,\ \dim K=d-m\\ b\in K}}\operatorname{osc}_K(G_3+\langle b,\cdot\rangle).
+\]
+The coefficient may be positive even if $G_3$ vanishes identically on $\ker H$. A critical quantity is its oscillation along all translates of the invisible plane, not only the central section.
+
+For $g(x,y,s)=s+x^2+sy$, $d=2$, $m=1$, the exact scaled graph is $F=x^2/(1+y)$, so $G_3=-x^2y$ although $g(x,y,0)$ has no cubic term. The only possible $K$ is the $y$ axis. Writing $t=x^2$, the required minimum is
+\[
+ \min_b\max_{0\le t\le1}|b-t|\sqrt{1-t}=\tfrac14.
+\]
+At $t=0$, $3/4$ the errors are $|b|$ and $|b-3/4|/2$, forcing at least $1/4$. For $b=1/4$ the derivative or the identity $(1/4-t)^2(1-t)-1/16=-t(t-3/4)^2$ proves the upper bound. Observing $x$ and $s-h^2y/4$ achieves the coefficient, for example with score $s-h^2y/4+x^2$. Fixing the second measurement to $s$ instead gives $2/(3\sqrt3)$. The $sy$ term genuinely affects the answer.
+
+\subt{F.4.2. A flat cubic, one measurement}
+Let $g(u,s)=s+u^3$, $d=1$, $m=0$. The coefficient is
+\[
+ \min_b\max_{|x|\le1}|x^3+bx|=\tfrac14.
+\]
+At $x=1$ and $x=1/2$, a uniform bound $e$ implies $3/4=\bigl|(1+b)-2(1/8+b/2)\bigr|\le3e$. Taking $b=-3/4$ gives $(4x^3-3x)/4$ and attains the bound. One observes $s+3h^2u/4$ and predicts its sign. Observing $s$ alone has leading coefficient one. This example realizes a fourfold reduction through an $h$-dependent tilt.
+
+\subt{F.4.3. A quartic where a tangent rotation helps}
+Take $g(x,y,s)=s+x^2+x^3y$, $d=2$, $m=1$. Then $N_2=N_3$ is the $y$ axis and $r_4=2$. At degree four parity removes the normal tilt. The surviving correction is $2\alpha xy$ where $T_2e_y=\alpha e_x$. Therefore
+\[
+ E_{1,4}=\min_{\alpha\in\R}\max_{|x|\le1}|x^3+2\alpha x|\sqrt{1-x^2}=\tfrac18.
+\]
+On the unit circle set $x=\cos\theta$ and $y=\sin\theta$. The expression before taking the absolute value becomes $(1/4+\alpha)\sin(2\theta)+\sin(4\theta)/8$. Evaluating at $\theta=\pi/8$, $3\pi/8$ forces at least $1/8$ for every $\alpha$. Setting $\alpha=-1/4$ attains this bound. The untwisted pair of observations $s,x$ would have coefficient $3\sqrt3/16$.
+
+An explicit nearly optimal score is $s+(x+h^2y/4)^2$. Its difference from the teacher is $x^3y-h^2xy/2-h^4y^2/16$, of absolute value at most $h^4/8+h^6/16$. Thus an $O(h^2)$ change in the observed tangent direction improves the leading quartic constant, even though this rotation vanishes in the limit.
+
+\subt{F.4.4. Analytic versus smooth exactness}
+If the teacher is real analytic, the implicit graph $F$ is analytic near zero. For fixed $m$, either some finite $k$ is the first degree with $r_k>m$ and the theorem gives a strictly positive coefficient, or all $r_j\le m$. In the latter case the nested spaces stabilize since their dimensions can drop only finitely often. A fixed $(d-m)$-plane in their intersection annihilates every homogeneous term. Convergence of the Taylor series then makes the boundary graph constant in those directions, and $m$ tangent measurements plus the normal give exact decisions throughout a sufficiently small ball.
+
+For merely smooth functions there is a third possibility. Take $g(u,s)=s+f(u)$ with $f(u)=\exp(-1/u^2)$ for $u\ne0$ and $f(0)=0$, and $m=0$. Every Taylor coefficient of the graph vanishes. The sign of $s$ has loss at most $\exp(-1/h^2)$. Nevertheless the risk infimum is positive for every sufficiently small fixed $h$. Indeed a hypothetical sequence with losses tending to zero must have kernels with normal slopes bounded by $2B_0h$ as in part A. The lower bound (F.1) and evenness of $f$ force loss at least $f(h-C_0h^3)/2>0$, since comparing either endpoint to the origin removes any benefit from a linear tilt. This demonstrates why the analytic assumption matters.
+
+\section*{F.5. Algebraic boundaries have a sharp finite degree cutoff}
+Suppose the same regular decision boundary has a polynomial defining equation $P(u,s)=0$ near zero, with $P$ irreducible over $\R$, of total degree $D\ge1$, $P(0)=0$, and $\partial_sP(0)\ne0$. We assume the teacher is smooth through the orders used. The implicit graph of $P$ is real analytic. In particular this includes rational contrasts with no real poles when the local irreducible factor is regular and other factors are nonzero at the crossing.
+
+\textbf{Finite cutoff theorem.} \emph{Put $J=D(D-1)+1$. Then}
+\[
+ \boxed{\,N_J=\{v\in\R^d:D_{(v,0)}P\equiv0\}=\bigcap_{j\ge1}N_j.\,}
+\]
+Consequently $r_J+1$ scalar affine observations suffice for exact decisions in a small ball and no smaller number suffices. For any $m<r_J$, the first nonzero loss order under $m+1$ observations is at most $J$. For $D=1$ this says the normal alone suffices. If no observations are allowed, a constant decision fails at one of the opposite normal points.
+
+\textit{Proof.} Regard $v$ as a tangent vector and put $Q=D_{(v,0)}P$. If $Q\equiv0$, then the polynomial is invariant in that direction. The implicit graph has the same invariance, so $v$ lies in every $N_j$.
+
+Conversely let $v\in N_J$ and suppose $Q\not\equiv0$. Since $\deg Q\le D-1$, the two polynomials are coprime. As polynomials in $s$ over the field of rational functions of $u$ they are still coprime, by primitivity of $P$ and Gauss's lemma. Thus the resultant $R(u)=\operatorname{Res}_s(P,Q)$ is a nonzero polynomial and has a polynomial identity $R=AP+BQ$. Here is a degree check including the possibility of smaller $s$-degree. Put $p=\deg_sP\ge1$, $q=\deg_sQ\ge0$, $E=\deg Q\le D-1$. In the Sylvester determinant each nonzero monomial uses $q$ coefficients from $P$ and $p$ from $Q$. The sum of their selected $s$-indices is $pq$, obtained by subtracting the row shifts $0,\ldots,q-1$ and $0,\ldots,p-1$ from the sum of the column indices $0,\ldots,p+q-1$. Its degree in $u$ is therefore at most
+\[
+ qD+pE-pq=DE-(D-p)(E-q)\le D(D-1).
+\]
+The polynomial identity follows by the adjugate of the same multiplication matrix. When $q=0$ one simply has $R=Q^p$.
+
+Differentiate $P(u,-F(u)/\gamma)=0$ in the direction $v$. On the graph,
+\[
+ R(u)=B(u,-F(u)/\gamma)\,\partial_sP(u,-F(u)/\gamma)\,D_vF(u)/\gamma.
+\]
+Membership in $N_J$ implies $D_vF(u)=O(\|u\|^J)$, using analyticity and vanishing of the constant and linear terms of $F$. The nonzero polynomial $R$ of degree at most $J-1$ cannot vanish to order $J$ at zero. This contradiction proves the equality. The observation count and loss orders follow from Sections F.2 and F.4.4.
+
+In fact exact recovery with a kernel direction $(v,0)$ requires invariance of the sign along every sufficiently short segment parallel to it. At a regular boundary point a nonzero derivative along that direction would violate this requirement.
+
+\subt{F.5.1. Sharpness for every degree}
+Let $D\ge2$, take two tangent variables, $\gamma=1$, and
+\[
+ P(x,y,s)=s+x^D+ys^{D-1}.
+\]
+This is irreducible even over $\mathbb C$. As a polynomial in $y$ it is linear and its two coefficients $s^{D-1}$ and $s+x^D$ are coprime. Also $\partial_sP(0)=1$. Its boundary graph satisfies $F=x^D+(-1)^{D-1}yF^{D-1}$. Factoring out $F$ on the left shows that the lowest term is $x^D$. Hence
+\[
+ F(x,y)=x^D+(-1)^{D-1}y\,x^{D(D-1)}+O\bigl(\|(x,y)\|^{J+1}\bigr).
+\]
+Here $r_{J-1}=1$ and $r_J=2$. Under two scalar observations ($m=1$), the loss is of exact order $J$ at a regular crossing. Thus no smaller cutoff works uniformly even in ambient dimension three.
+
+For the leading coefficient the only possible plane $K$ is the $y$ axis. In the variational formula, the only earlier term $G_D=x^D$ can supply a tangent rotation, contributing a multiple of $x^{D-1}y$. Let us first take even $D$, so this correction is excluded by parity. Write $a=D(D-1)/2$ and let $c_a\in(0,1)$ be the unique solution of
+\[
+ c_a=\max_{0\le t\le1}\bigl(t^a-c_a\bigr)\sqrt{1-t}.
+\]
+Then $R_1(h)=c_ah^J+O(h^{J+1})$. The normal tilt allows one to approximate $t^a$ by a constant with weight $\sqrt{1-t}$, where $t=x^2$. The left side of the equation is the error at $t=0$, its largest value on the negative-residual side. The right side is the error on the positive-residual side. The first increases strictly from zero and the second is continuous nonincreasing to zero, so the unique intersection gives the optimum.
+
+\emph{Odd $D$.} When $D$ is odd, $D-1$ is even and $x^{D-1}y$ has the same parity as the leading term. The leading coefficient in $R_1(h)$ is then
+\[
+ c_a^{\mathrm{rot}}=\min_{\beta,\eta\in\R}\ \max_{0\le t\le1}\bigl|t^a+\beta+\eta\,t^{(D-1)/2}\bigr|\sqrt{1-t}.
+\]
+This is positive by linear independence of the displayed powers on $[0,1)$ and finite dimensionality. The order $J$ is sharp in both parity cases. For $D=2$ the example reduces to Section F.4.1.
+
+\subt{F.5.2. Rational networks with distinct direction lines}
+Consider an irreducible cleared numerator $P$ over $\mathbb C$ of degree $D\ge2$ for a contrast
+\[
+ d_0+\sum_i f_i(a_i^\top z+b_i)
+\]
+with nonconstant reduced rational profiles, at least two distinct pairwise nonparallel directions, no real poles, and each summand with a nonconstant denominator. Assume every $f_i$ is strictly proper, and all parallel terms have been merged. Let $A$ have rows $a_i^\top$ in ambient coordinates. At any regular crossing the cutoff rank has the particularly simple value
+\[
+ r_J=\operatorname{rank} A-1.
+\]
+To prove it, $\ker A$ is certainly a translation symmetry of $P$, and every translation symmetry is tangent at the crossing. Conversely, let $w$ be a real direction with $D_wP\equiv0$. For distinct $i,j$ choose complex roots of the corresponding denominators. The simultaneous affine pole equations cut a nonempty codimension-two complex flat on which every term of the cleared numerator vanishes. Translation invariance extends to complex parameters by polynomial identity. If $a_i^\top w$ or $a_j^\top w$ were nonzero, translating the flat along $w$ would sweep out a full complex affine hyperplane of zeros of $P$. Its linear equation would divide $P$, contrary to irreducibility and $D\ge2$. All $a_i^\top w$ therefore vanish. The ambient symmetry dimension is $d+1-\operatorname{rank} A$, giving the claimed tangent rank by the cutoff theorem.
+
+The result separates two notions of width. Exact classification with an unrestricted decoder of fixed affine measurements needs $\operatorname{rank} A$ measurements, while a restricted decoder made from proper rational ridges may require more distinct ridge directions. For a rational teacher with the stated irreducibility and a regular crossing, the loss with any smaller budget has a positive finite leading order. The cutoff is a worst-case upper bound on that order and can be much larger than the observed order.
+
+\textbf{Reproducibility.} The examples of Sections F.4.1--F.4.3 and the cutoff examples of Section F.5.1 are checked in exact arithmetic by \code{higher_order/cubic.py}; the older examples of the leading-order notes are checked by \code{higher_order/check_examples.py}. These finite checks supplement the proofs and do not replace the analytical arguments.

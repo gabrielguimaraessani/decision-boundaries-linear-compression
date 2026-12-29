@@ -1,14 +1,16 @@
 # Decision boundaries under linear compression
 
-**Preprint · Version 1.0.0 · 28 December 2026**
+**Preprint · Version 1.1.0 · 29 December 2026**
 
-**Author:** Gabriel Magalhães Nunes Guimarães · **ORCID:** [0000-0001-6289-2233](https://orcid.org/0000-0001-6289-2233) · **Version:** 1.0.0 · **License:** [CC-BY-4.0](LICENSE)
+**Author:** Gabriel Magalhães Nunes Guimarães · **ORCID:** [0000-0001-6289-2233](https://orcid.org/0000-0001-6289-2233) · **Version:** 1.1.0 · **License:** [CC-BY-4.0](LICENSE)
 
 **Repository:** [https://github.com/gabrielguimaraessani/decision-boundaries-linear-compression](https://github.com/gabrielguimaraessani/decision-boundaries-linear-compression)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25728913.svg)](https://doi.org/10.5281/zenodo.25728913)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25728912.svg)](https://doi.org/10.5281/zenodo.25728912)
 
-This version (v1.0.0) is archived on Zenodo. Version DOI: [10.5281/zenodo.25728913](https://doi.org/10.5281/zenodo.25728913). Concept DOI (all versions): [10.5281/zenodo.25728912](https://doi.org/10.5281/zenodo.25728912). Zenodo record: https://zenodo.org/records/25728913
+The Zenodo version DOI for v1.1.0 is pending. Concept DOI (all versions): [10.5281/zenodo.25728912](https://doi.org/10.5281/zenodo.25728912). Previous version (v1.0.0) DOI: [10.5281/zenodo.25728913](https://doi.org/10.5281/zenodo.25728913). Previous Zenodo record: https://zenodo.org/records/25728913
+
+Version 1.1.0 adds the cubic correction to the positive quadratic local loss and consolidates the full higher-order proofs as Appendix B (the cubic correction) and Appendix F (higher leading orders and a finite degree cutoff for algebraic boundaries) on pages 15--31. Pages 1--14 keep the content and layout of v1.0.0, apart from the version label, the date and one reading pointer on page 1. See [CHANGELOG.md](CHANGELOG.md).
 
 This research archive accompanies the English preprint [decision-boundaries-linear-compression.pdf](decision-boundaries-linear-compression.pdf). The results are exploratory, and independent mathematical and experimental review is pending. No publication priority is asserted. The three lines of evidence answer different questions.
 
@@ -27,6 +29,8 @@ Use a little-endian x86-64 Linux machine with GCC 14 and a Python 3.12 environme
     sh verify_math.sh
     sh verify_spectra.sh
     sh verify_internal.sh
+    python -B higher_order/cubic.py
+    python -B higher_order/check_examples.py
 
 Use standard Python with assertions enabled. The checks create temporary work directories and compare against the supplied files. Repeating the fit is optional and slower.
 
@@ -66,6 +70,7 @@ On systems with different BLAS, compiler or CPU, fitting and floating-point comp
 | internal/results/refined_paired.csv | 5,120-step square result minus the named comparator, in raw units. Change and accuracy differences are proportions. Multiply by 100 for percentage points. |
 | internal/results/refined_predictions.npz | Each array contains digit index, target label, teacher prediction, affine prediction, 80-step square prediction and 5,120-step prediction. |
 | internal/refined | Each complete 75,912-byte classifier uses 24 projections. The validation hidden error selected the 5,120-step version in every case. |
+| higher_order | Exact checks, using only the Python standard library, for the identities and explicit constants of Appendices B and F. `cubic.py` covers both appendices and its output is recorded in `cubic.txt`; `check_examples.py` checks older examples of the leading-order notes. These finite checks supplement the analytical proofs. |
 | internal/results/refined_times.csv | Separate benchmark of the chosen refits and dense teachers. Step zero denotes the dense model. |
 
 ## Data provenance

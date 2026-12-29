@@ -50,9 +50,17 @@ jobs:
           pdfinfo decision-boundaries-linear-compression.pdf
           pdfinfo decision-boundaries-linear-compression.pdf | grep -F 'Title:           Decision boundaries under linear compression'
           pdfinfo decision-boundaries-linear-compression.pdf | grep -F 'Author:          Gabriel Magalhães Nunes Guimarães'
-          test "$(pdfinfo decision-boundaries-linear-compression.pdf | awk '/^Pages:/ {print $2}')" = "14"
+          test "$(pdfinfo decision-boundaries-linear-compression.pdf | awk '/^Pages:/ {print $2}')" = "31"
           if pdftotext decision-boundaries-linear-compression.pdf - | grep -F 'Working draft'; then exit 1; fi
           pdftotext -layout -f 1 -l 1 decision-boundaries-linear-compression.pdf - | grep -F 'ORCID 0000-0001-6289-2233'
+          pdftotext -layout -f 1 -l 1 decision-boundaries-linear-compression.pdf - | grep -F 'Version 1.1.0'
+          pdftotext decision-boundaries-linear-compression.pdf - | grep -F 'APPENDIX B'
+          pdftotext decision-boundaries-linear-compression.pdf - | grep -F 'APPENDIX F'
+          if pdftotext decision-boundaries-linear-compression.pdf - | grep -E 'Working draft|Unreleased draft'; then exit 1; fi
+      - name: Check the higher-order identities and constants
+        run: |
+          python -B higher_order/cubic.py | diff - higher_order/cubic.txt
+          python -B higher_order/check_examples.py
       - name: Rebuild the figures and the preprint in a separate copy
         run: |
           rm -rf "$RUNNER_TEMP/rebuild"
@@ -61,7 +69,7 @@ jobs:
           python -B figures.py
           test "$(ls figures | wc -l)" = "4"
           sh build-paper.sh
-          test "$(pdfinfo decision-boundaries-linear-compression.pdf | awk '/^Pages:/ {print $2}')" = "14"
+          test "$(pdfinfo decision-boundaries-linear-compression.pdf | awk '/^Pages:/ {print $2}')" = "31"
       - name: Confirm the checks left tracked files unchanged
         run: |
           git diff --exit-code

@@ -1,0 +1,6 @@
+B (2)-(4), p. 21 PASS | normalization, reflection, root moments, parabola
+B (5), (8) PASS | uniform lift constants, two stability identities
+B (6) PASS | 382 planes x 10 signed ratios = 3820 coefficient tests, 10 cancellations
+B (7) PASS | 0<h<=1/16, normalized mixed <= 9/128, split >= 1983/16384 > 3/25
+B (8)-(9) PASS | 8 signs, symbolic k_h, 384 block swaps, coefficient 9/8 at a=b=1
+F (5), 4.1-4.3, 5.1 PASS | two radii at k=5, three minimax identities, cutoff examples D=2..64

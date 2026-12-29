@@ -8,7 +8,7 @@
       "orcid": "0000-0001-6289-2233"
     }
   ],
-  "description": "<p>How much of a classifier's decisions can be preserved when its input is seen through a small number of linear measurements? This note separates three questions, because exact functional equality, worst-case loss over a neighborhood and agreement on a test set have different quantifiers.</p><p>For exact decisions, a finite tree of proper rational tests must retain a full-width comparison under independence assumptions, and a zero contrast bias changes the minimum polynomial degree. At a regular binary crossing, one measurement captures the normal direction to leading order. With m further fixed measurements, even an arbitrary deterministic decoder cannot improve the leading worst-case regret of a carefully centered sum of m signed squares; the best split of signs depends on the budget. When one ordered list must serve every budget, the optimal ordering of eigendirections can be computed by dynamic programming, and a factor of two relative to independent budgets is unavoidable in the worst case. On finite boxes, opposing sphere certificates force ten positive and ten negative directions at sufficiently low regret in each of 478 cases, and two signed squares beat all semidefinite contrasts on 110 specified convex subsets.</p><p>In a distinct empirical study on scikit-learn Digits, fifteen trained ReLU networks admit a compact hidden-block approximation with 26 label changes in 5,400 paired comparisons and median 6.81x acceleration; a longer refit reduces the changes to 15 at the same size. These fitted results are empirical and carry no exact decision guarantee.</p><p>The archive includes the English preprint, proofs and mathematical supplements, exact and numerical certificates, verification code, data, trained models and CPU timing records. A standalone portable C++/Python CPU inference demo with the 15 refined students is included as a separate archive. The 20 frozen rational teachers and split indices in residual/arrays are byte-identical to those of the companion studies Input Rank and Activation Degree in Rational Network Compression and Ordered differences and neural compression; their original training history is unavailable. The results are exploratory, and independent review is pending.</p>",
+  "description": "<p>How much of a classifier's decisions can be preserved when its input is seen through a small number of linear measurements? This note separates three questions, because exact functional equality, worst-case loss over a neighborhood and agreement on a test set have different quantifiers.</p><p>For exact decisions, a finite tree of proper rational tests must retain a full-width comparison under independence assumptions, and a zero contrast bias changes the minimum polynomial degree. At a regular binary crossing, one measurement captures the normal direction to leading order. With m further fixed measurements, even an arbitrary deterministic decoder cannot improve the leading worst-case regret of a carefully centered sum of m signed squares; the best split of signs depends on the budget. When one ordered list must serve every budget, the optimal ordering of eigendirections can be computed by dynamic programming, and a factor of two relative to independent budgets is unavoidable in the worst case. On finite boxes, opposing sphere certificates force ten positive and ten negative directions at sufficiently low regret in each of 478 cases, and two signed squares beat all semidefinite contrasts on 110 specified convex subsets.</p><p>In a distinct empirical study on scikit-learn Digits, fifteen trained ReLU networks admit a compact hidden-block approximation with 26 label changes in 5,400 paired comparisons and median 6.81x acceleration; a longer refit reduces the changes to 15 at the same size. These fitted results are empirical and carry no exact decision guarantee.</p><p>The archive includes the English preprint, proofs and mathematical supplements, exact and numerical certificates, verification code, data, trained models and CPU timing records. A standalone portable C++/Python CPU inference demo with the 15 refined students is included as a separate archive. The 20 frozen rational teachers and split indices in residual/arrays are byte-identical to those of the companion studies Input Rank and Activation Degree in Rational Network Compression and Ordered differences and neural compression; their original training history is unavailable. The results are exploratory, and independent review is pending.</p><p>Version 1.1.0 extends <a href=\"https://doi.org/10.5281/zenodo.25728913\">version 1.0.0</a> with the cubic correction to the positive quadratic local loss. When m is below the rank of the tangential half Hessian, the loss satisfies R_m(h) = (1/2) D h^2 + (1/2) C h^3 + O(h^4), where D = 2 C_m is the optimal spectral interval length of Theorem 1 and C is the smallest uniform error of linear approximation to a cubic boundary term on balanced endpoint sets; the minimum ranges over all minimizing intervals and may use subspaces that mix the two endpoint eigenspaces. A mixed example shows that measurements combining both endpoint blocks can be necessary, with a finite separation for 0 &lt; h &lt;= 1/16 and a sharp fourth-order coefficient. Appendix B gives the full proof. Appendix F determines the leading loss when the quadratic term vanishes or higher orders dominate, and gives a sharp finite degree cutoff J = D(D-1)+1 for algebraic boundaries. The two appendices consolidate the proof supplements labeled Appendix B and Appendix F in the earlier working manuscript. Pages 1-14 keep the content of version 1.0.0. Exact standard-library checks of the identities and constants are included in higher_order. The standalone CPU inference demo is unchanged from version 1.0.0.</p>",
   "keywords": [
     "decision boundaries",
     "linear compression",
@@ -18,8 +18,8 @@
     "knowledge distillation",
     "reproducible research"
   ],
-  "version": "1.0.0",
-  "publication_date": "2026-12-28",
+  "version": "1.1.0",
+  "publication_date": "2026-12-29",
   "language": "eng",
   "license": "cc-by-4.0",
   "access_right": "open",
@@ -35,10 +35,15 @@
       "scheme": "doi"
     },
     {
-      "identifier": "https://github.com/gabrielguimaraessani/decision-boundaries-linear-compression/tree/v1.0.0",
+      "identifier": "https://github.com/gabrielguimaraessani/decision-boundaries-linear-compression/tree/v1.1.0",
       "relation": "isSupplementedBy",
       "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25728913",
+      "relation": "isNewVersionOf",
+      "scheme": "doi"
     }
   ],
-  "notes": "Research note, version 1.0.0. English version. License CC-BY-4.0. ORCID 0000-0001-6289-2233. Exploratory results; independent review is pending."
+  "notes": "Research note, version 1.1.0. English version. License CC-BY-4.0. ORCID 0000-0001-6289-2233. Exploratory results; independent review is pending. Extends version 1.0.0, DOI 10.5281/zenodo.25728913. Concept DOI 10.5281/zenodo.25728912."
 }

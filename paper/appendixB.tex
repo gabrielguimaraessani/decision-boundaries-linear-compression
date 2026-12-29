@@ -1,0 +1,292 @@
+
+\titlep{APPENDIX B \quad / \quad PROOF SUPPLEMENT}{The cubic correction to positive quadratic loss}
+This appendix studies the first correction after the leading loss has become positive. The observations can rotate with the radius. The eigenvalues may have multiplicities, more than one spectral interval can minimize the leading term, and the teacher need not be a signed distance. It consolidates the proof supplement labeled Appendix B in the earlier working manuscript; the section and equation numbers below are internal to this appendix. The results are exploratory, and independent review is pending.
+
+\section*{B.1. Setting and formula}
+Let $g(u,s)$ be a real $C^4$ score contrast near zero, where $u\in\R^d$ is tangent and $s\in\R$ is normal. Assume $g(0)=0$ and $Dg(0)[u,s]=\gamma s$ with $\gamma>0$. On the closed Euclidean ball of radius $h$ the loss of a wrong binary sign is $|g|$. Correct decisions and teacher ties have zero loss. Let $R_m(h)$ be the smallest worst loss, interpreted as an infimum, using at most $m+1$ scalar affine observations chosen before the input and an arbitrary deterministic decoder. The observations and decoder may depend on $h$.
+
+Write $n$ for the unit normal. In derivatives a tangent vector $u$ denotes $(u,0)$. Define
+\begin{align*}
+ Q(u)&=u^\top Hu=\tfrac12 D^2g(0)[u,u],\\
+ q(u)&=\gamma^{-1}D^2g(0)[u,n],\\
+ T(u)&=\tfrac16 D^3g(0)[u,u,u]-Q(u)q(u).
+\end{align*}
+Thus $Q+T$ is the Taylor polynomial through degree three of the scaled boundary graph $F$, where $g(u,-F(u)/\gamma)=0$. Throughout assume $0\le m<\operatorname{rank} H$.
+
+For an interval $[-\mu,\lambda]$ with $\lambda,\mu\ge0$, count eigenvalues of $H$ strictly outside it with multiplicities. Let $D$ be the least length containing all but at most $m$ eigenvalues, subject to containing zero. Equivalently, writing $a_i$ for the $(i+1)$st largest positive eigenvalue and $b_j$ for the $(j+1)$st largest magnitude of a negative eigenvalue, padding both lists by zeros,
+\[
+ D=\min_{i+j=m}(a_i+b_j)>0.
+\]
+In the notation of Theorem 1 and page 6, $D=2C_m=d_m$; the summary on page 15 writes this length as $\Lambda$. Use every minimizing interval, counting identical intervals only once. There are finitely many as every nonzero endpoint must be an eigenvalue. For each such interval form the orthogonal splitting
+\[
+ \R^d=O\oplus E\oplus I,\qquad E=E_+\oplus E_-,
+\]
+where $O$ corresponds to eigenvalues strictly outside, $I$ to eigenvalues strictly inside, $E_+=\ker(H-\lambda\,\mathrm{Id})$ and $E_-=\ker(H+\mu\,\mathrm{Id})$. A zero endpoint therefore uses the whole nullspace, possibly trivial. Put $s_0=m-\dim O$. Each \emph{nonzero} endpoint has multiplicity strictly greater than $s_0$, since otherwise one could discard it and shorten the interval.
+
+For each subspace $L\subset E$ of codimension $s_0$ in $E$, let $w_+,w_-$ be the orthogonal components of $w\in L$ in the two endpoint spaces. Define
+\begin{align*}
+ W(L)=\{w\in L:\ &\|w_+\|,\|w_-\|\le1,\\
+ &\|w_+\|=1\text{ if }\lambda>0,\quad \|w_-\|=1\text{ if }\mu>0\},\\
+ J(w)&=T(w_+)+T(w_-),\\
+ C&=\min_{[-\mu,\lambda],\,L,\,c\in L^*}\ \max_{w\in W(L)}|J(w)+c(w)|.
+\end{align*}
+Here $L^*$ denotes the real linear functionals on $L$. Both signs on a nonzero endpoint sphere are allowed. At a zero endpoint the entire unit ball enters. The minimum ranges over the minimizing intervals above. The subspace $L$ may mix the two endpoints.
+
+\textbf{Theorem.} \emph{The minimum defining $C$ is attained. For fixed $g$ and $m$,}
+\[
+ \boxed{\,R_m(h)=\tfrac12 Dh^2+\tfrac12 Ch^3+O(h^4).\,}
+\]
+In particular the cubic correction is nonnegative. No cubic involving different endpoint spaces contributes directly to $J$. The normal variation $q$ enters through $T$, and its remaining effect on the cubic coefficient can be removed by a tilt. The optimal value through order three is realized by a fixed tangent kernel $I\oplus L$ and a normal slope of order $h^2$.
+
+\textbf{Simplification.} If $s_0=0$ then $L=E$ and the candidate value of $C$ for this interval is the sum of the two uniform errors of best linear approximation to $T$ on the two endpoint sets. Indeed the sets form a Cartesian product, the two linear forms can be chosen independently and the residuals are odd. On a nonzero endpoint sphere the error vanishes precisely when the restriction to its full space is $\|u\|^2$ times a linear form, by homogeneity. This holds automatically for a simple eigenvalue. On a zero endpoint ball the error vanishes precisely when the cubic is identically zero there. In particular, if $H$ is nonsingular and one minimizing interval has all its nonzero endpoints simple, then
+\[
+ R_m(h)=\tfrac12 Dh^2+O(h^4).
+\]
+
+\section*{B.2. Auxiliary geometric facts}
+\subt{The quadratic interval criterion}
+For a tangent kernel $K$ put
+\[
+ D(K)=\max_{\|x\|,\|y\|\le1,\ x-y\in K}\bigl(Q(x)-Q(y)\bigr).
+\]
+We include a proof of the criterion used on page 4, where the same quantity is written $D(K)$ and the lemma states $D(K)\ge2C_m$. The number $D(K)$ is the least $u+v$ such that $u,v\ge0$ and
+\begin{equation}
+ w^\top(H-u\,\mathrm{Id})(H+v\,\mathrm{Id})w\le0\quad(w\in K).\tag{B.1}
+\end{equation}
+For a unit vector $w\in K$ put $z=w^\top Hw$, $A=|z|$, $B=\|Hw-zw\|$. Chord endpoints have form $y+(t\pm l)w$ with $y\perp w$, $l\ge0$, $\rho=|t|+l\le1$. The largest absolute oscillation along this direction is the maximum of $4l\bigl[A(\rho-l)+B\sqrt{1-\rho^2}\bigr]$ over $0\le l\le\rho\le1$, by choosing the sign of $t$ and the direction of $y$. For $A^2+B^2>0$, optimize first with $\rho=\max(l,A/\sqrt{A^2+B^2})$. The two resulting pieces of the objective are $4l(\sqrt{A^2+B^2}-Al)$ and $4Bl\sqrt{1-l^2}$. Their maximum over their respective domains is $2B$ if $B\ge A$, and $(A^2+B^2)/A$ otherwise. The zero case is immediate. Thus the oscillation is at most $2r$ exactly when $B^2+(A-r)_+^2\le r^2$, or equivalently
+\[
+ \min_{|t|\le r}\|(H-t\,\mathrm{Id})w\|^2\le r^2.
+\]
+A common $t$ works for all unit $w\in K$. Indeed minimize the maximum of the squared norms on $[-r,r]$. At a minimizer the active vectors are the unit sphere of the top eigenspace of the compression of $(H-t\,\mathrm{Id})^2$ to $K$. Their derivatives $2(t-w^\top Hw)$ fill an interval by the Rayleigh quotient. The left and right derivatives of the maximum are the minimum and maximum active derivatives, by compactness and the common quadratic remainder. Thus some active vector has zero derivative at an interior minimizer, or the correct one-sided sign at a constrained endpoint. That individual quadratic attains its minimum there, so the common maximum is at most $r^2$. The cases $r=0$ or $K=\{0\}$ are immediate. Taking $u=r+t$, $v=r-t$ proves (B.1), including the converse by the directionwise bound. If $K$ has codimension $m$, (B.1) forces at most $m$ exterior eigenvalues by dimension. Taking an eigenvector kernel shows $\min_K D(K)=D$.
+
+\subt{Balancing the two endpoint lengths}
+Each nonzero endpoint space contains a unit vector in $L$ because its multiplicity exceeds $s_0$. In particular $W(L)$ is nonempty. We need a uniform way of converting a slightly unbalanced $w\in L$ into balanced points. Set $r=\max(\|w_+\|,\|w_-\|)>0$. If a nonzero endpoint component has length less than $r$, let $p$ be a unit vector of $L$ entirely in that endpoint space, and call the deficient component $w_i$. The two roots of
+\[
+ t^2+2t\langle p,w_i\rangle=r^2-\|w_i\|^2
+\]
+have opposite signs. Give them weights making their mean zero. Then $w+tp\in rW(L)$ and $\mathbb E t^2=r^2-\|w_i\|^2$. If no correction is needed take $t=0$. This proves the norm bound
+\[
+ \|c\|_{L^*}\le\max_{W(L)}|c(w)|
+\]
+by applying the construction to each unit $w$. It also proves that when $L_j\to L$, every $w\in W(L)$ is the limit of points in $W(L_j)$. Project $w$ onto $L_j$, choose the root of smaller absolute value, bounded by the square root of the deficit, and divide by $r\to1$. Consequently a minimizing sequence of linear forms, extended by zero on $L^\perp$, is bounded and has a convergent subsequence along converging subspaces. Evaluating at converging points proves attainment of $C$.
+
+For later use, let $P=J+c$ for a bounded linear form. If $|r-1|=O(\epsilon)$ and the squared deficit of each nonzero endpoint is $O(\epsilon)$, then
+\begin{equation}
+ P(w)\le\max_{W(L)}|P|+O(\epsilon).\tag{B.2}
+\end{equation}
+Indeed Taylor expansion about $w$ and the zero mean of $t$ bound the change in expectation by a constant times $\mathbb E t^2$. All points stay bounded. Dividing by $r$ costs only $O(\epsilon)$. Using a single nearest root here could lose a square root in the error estimate.
+
+\section*{B.3. Proof of the theorem}
+\subt{Step 1. The two-point expansion at the teacher's scale}
+Extra measurements may be ignored, so use exactly $m+1$ independent observations. For a fixed kernel the optimal worst loss equals the maximum of $\min(g(X),-g(Y))$ over pairs in the ball with identical observations. It is nonnegative because $X=Y=0$ is feasible. On each fiber, the better of the two labels incurs the smaller of the positive and negative extreme margins, with a floor at zero. This proves the identity.
+
+Observing the normal already gives $O(h^2)$ loss. For any competing kernel with loss at most a fixed multiple of $h^2$, a unit kernel vector $(v,t)$ must have $|t|=O(h)$ by testing the two antipodes $\pm h(v,t)$ and using $g=\gamma s+O(h^2)$. Thus the kernel is a graph
+\[
+ \bigl\{(v,hb(v)/\gamma):v\in K\bigr\},\qquad \dim K=d-m,\qquad \|b\|=O(1).
+\]
+For $x,y$ in the tangent unit ball with $w=x-y\in K$ use
+\[
+ A=Q(x)-Q(y),\quad U=T(x)-T(y),\quad a=\bigl(q(x)+q(y)\bigr)/2,\quad B=b(w)+hU.
+\]
+If the loss of the best decoder for this kernel is $R(K,b;h)$, then uniformly over bounded $b$,
+\begin{equation}
+ \frac{2R(K,b;h)}{h^2}=\max_{x,y}\,(A+B)(1+ha)+O(h^2).\tag{B.3}
+\end{equation}
+To verify this, the normal difference of points above $hx,hy$ is $h^2b(w)/\gamma$. Any pair with opposite scores has both normal coordinates $O(h^2)$, by the normal difference and $g=\gamma s+O(h^2)$. In this slab Taylor expansion gives
+\[
+ g(hx,s)=(1+hq(x))\bigl(\gamma s+h^2Q(x)+h^3T(x)\bigr)+O(h^4).
+\]
+For the affine parts in $s$, translate both normal coordinates equally until the two margins are equal. This maximizes their minimum without ball constraints. The common margin is $h^2(A+B)$ times the product of $1+hq(x)$ and $1+hq(y)$ divided by their sum. That quotient is $(1+ha)/2+O(h^2)$. The balancing coordinates are uniformly $O(h^2)$. This gives the upper bound. For the lower bound shrink both tangent arguments by $1-Mh^2$ before balancing, using their new normal difference. A fixed large $M$ puts both points inside the ball and changes the scaled expression by $O(h^2)$. This proves (B.3).
+
+The pair $(-x,-y)$ is also feasible. Taking the larger of the two expressions in (B.3) yields
+\begin{equation}
+ A+haB+|B+haA|\ \ge\ A+(1-h|a|)|B+haA|-h^2a^2A.\tag{B.4}
+\end{equation}
+In particular every competitive kernel satisfies $2R(K,b;h)/h^2\ge D(K)-O(h^2)$. The choice of an optimal eigenvector kernel and $b=0$ gives an upper bound $D+O(h)$ in the same units.
+
+\subt{Step 2. Upper bound with a fixed tangent kernel}
+Use any minimizing interval and minimizers $L,c$ of the correction for it. Choose $K=I\oplus L$ and on it set
+\[
+ b(v)=h\bigl(c(w)-\tfrac D2 q(w_+-w_-)\bigr),\qquad w=\Pi_E v.
+\]
+For now let $C_0=\max_{W(L)}|J+c|$. For a pair in (B.3) write $\delta=D-A$. The exterior coordinates of $x,y$ coincide and $\delta\ge0$. In fact, with $x'=x-\Pi_Ox$, $y'=y-\Pi_Oy$,
+\[
+ \delta=\lambda\bigl(1-\|x'\|^2\bigr)+\mu\bigl(1-\|y'\|^2\bigr)+\langle x',(\lambda\,\mathrm{Id}-H)x'\rangle+\langle y',(H+\mu\,\mathrm{Id})y'\rangle.
+\]
+Each summand is nonnegative. The first two control the common exterior coordinate by $D\|\Pi_Ox\|^2\le\delta$. The last two control distances from $x'$ to $E_+$ and $y'$ to $E_-$ by the finite spectral gaps. Thus for $w=\Pi_E(x-y)\in L$,
+\[
+ x=w_++O(\sqrt\delta),\qquad y=-w_-+O(\sqrt\delta).
+\]
+At each nonzero endpoint the corresponding norm is $1+O(\sqrt\delta)$ and at a zero endpoint it is at most $1+O(\sqrt\delta)$. Hence (B.2) applies for small $\delta$ with $\epsilon=\sqrt\delta$. The coefficient of $h$ in (B.3) is
+\[
+ U+Aa+c(w)-\tfrac D2 q(w_+-w_-)=J(w)+c(w)+O(\sqrt\delta)\le C_0+O(\sqrt\delta).
+\]
+Enlarging the constant covers larger $\delta$. Maximizing $-\delta+O(h\sqrt\delta)$ costs $O(h^2)$. This proves the desired upper bound after minimizing over intervals.
+
+\subt{Step 3. Extract endpoint directions from any competitive kernel}
+Take kernels with loss within $h^4$ of the infimum. Equations (B.3) and (B.4) imply $D\le D(K)\le D+O(h)$. Choose an interval $[-v,u]$ from (B.1) of length $D(K)$. Shrink each endpoint to the extreme enclosed eigenvalue on its side or to zero if there is none. This leaves all enclosed eigenvalues inside. Only finitely many lengths can result, all at least $D$, hence for small $h$ the new interval is minimizing. Write it as $[-\mu,\lambda]$. We have
+\[
+ 0\le u-\lambda\le O(h),\qquad 0\le v-\mu\le O(h).
+\]
+On $O$ the operator in (B.1) is uniformly positive definite, and on $E$ its norm is $O(h)$. Dimension gives
+\[
+ \dim\bigl(K\cap(O\oplus E)\bigr)\ge\dim E-s_0.
+\]
+Projection to $E$ is injective on this intersection by (B.1). Choose any subspace of it of dimension $\dim E-s_0$. It is a graph
+\[
+ \{w+Zw:w\in L\}\subseteq K,\qquad L\subseteq E,\quad \operatorname{codim}_E L=s_0,\quad \|Z\|=O(\sqrt h).
+\]
+The norm estimate follows by inserting the graph in (B.1). Decompose $Z=Z_++Z_-$ according to the exterior eigenvalues above $\lambda$ and below $-\mu$. Define the linear form $\beta(w)=b(w+Zw)$, initially bounded on $L$. All these choices may vary with $h$.
+
+\subt{Step 4. Lift a balanced pair without losing quadratic width}
+Fix $w\in W(L)$ and put $z=\|Zw\|$. For $v\in L$ set
+\[
+ f_\pm(v)=\|v_\pm\|^2+\|Z_\pm v\|^2.
+\]
+We construct $v$ of the form $(w+tp)/r$, with $p$ a unit vector of $L$ supported on a nonzero endpoint, such that
+\[
+ f_\pm(v)\le1,\quad f_i(v)=1\text{ at each nonzero endpoint},\quad |t|=O(z),\quad r=1+O(z^2).
+\]
+If the larger value of $f_\pm(w)$ is achieved at every nonzero endpoint, take $t=0$ and normalize by its square root. Otherwise the smaller value occurs at a nonzero endpoint $i$ and the difference is at most $z^2$. Take $p$ entirely in that endpoint space. The difference $f_i(w+tp)-f_{-i}(w+tp)$ is quadratic in $t$ with leading coefficient $1+O(h)$ and constant in $[-z^2,0)$. Choose the root of smaller magnitude, of size $O(z)$. The other component $w_{-i}$ has not changed and $\|Z(w+tp)\|\le(1+O(\sqrt h))z$. Hence the common squared norm is $1+O(z^2)$, as required for $r$. If there is a zero endpoint with the larger initial $f$ value, its unperturbed squared length was already at least $1-z^2$.
+
+Set
+\[
+ x=v_++Z_+v,\qquad y=-v_--Z_-v.
+\]
+These are feasible in (B.3) with $x-y=v+Zv$. We have $\|Zv\|\ge z/2$ for small $h$. Exterior contributions improve the quadratic gap because their eigenvalues lie strictly beyond the endpoints. For some fixed $\kappa>0$,
+\begin{equation}
+ D+\kappa z^2\le A\le D+O(z^2),\qquad x=w_++O(z),\quad y=-w_-+O(z).\tag{B.5}
+\end{equation}
+Indeed $A=\lambda f_+(v)+\mu f_-(v)$ plus the two positive exterior excesses. If there are no exterior eigenvalues then $z=0$ and any positive $\kappa$ works.
+
+By (B.4), the competitive upper bound $D+O(h)$ and (B.5) imply $|\beta(v)|=O(h)$. We next show $\|\beta\|=O(h)$ without assuming a uniform angle between the endpoint components of $L$. Let $M=\max_{W(L)}|\beta|$. The balancing lemma gives $\|\beta\|\le M$. Since $\|v-w\|=O(\sqrt h)$,
+\[
+ M\le O(h)+O(\sqrt h)\,M,
+\]
+which proves the estimate. In particular $\beta(v)=\beta(w)+O(hz)$.
+
+\subt{Step 5. Match the upper bound}
+On the extracted $L$ use the bounded functional
+\[
+ c(w)=\beta(w)/h+\tfrac D2 q(w_+-w_-).
+\]
+For the lifted pair, (B.5) gives $B+haA=h\bigl(J(w)+c(w)\bigr)+O(hz)$. By (B.3) and (B.4), uniformly for $w\in W(L)$,
+\[
+ \frac{2R(K,b;h)}{h^2}\ge D+\kappa z^2+h\,|J(w)+c(w)|-O(hz)-O(h^2).
+\]
+The positive quadratic excess absorbs the $O(hz)$ term at cost $O(h^2)$. Maximizing over $W(L)$ gives at least $D+hC-O(h^2)$. The number of minimizing intervals is finite and all constants can be made uniform. The $h^4$ tolerance in choosing the kernels is harmless. This proves the theorem.
+
+\section*{B.4. Sharp tests and consequences}
+\subt{An algebraic test for zero correction}
+At fixed endpoints and $L$, write $U_\pm(w)=\|w_\pm\|^2$. The correction vanishes exactly when
+\begin{equation}
+ J\big|_L\in\sum_{i\text{ a nonzero endpoint}}U_iL^*.\tag{B.6}
+\end{equation}
+Thus for a fixed $L$ one can decide exact cancellation by matching finitely many cubic coefficients in a linear system. In the inclusion above $U_iL^*$ denotes all products of this quadratic form with a linear form on $L$. Sufficiency holds by setting each displayed $U_i$ equal to one on $W(L)$. Conversely suppose $J+c=0$ there. With just one nonzero endpoint $i$, homogenization gives $J+U_ic=0$ on the open cone where $U_i>U_{-i}$, nonempty by a pure direction in $L$. Hence this is a polynomial identity. If both endpoints are nonzero, $J+U_+c$ vanishes on $U_+=U_-$. Choose a unit pure positive direction $p\in L$ and write $w=tp+z$ with $z\in L\cap p^\perp$. Then $U_+-U_-=t^2-B(z)$, where $B(z)>0$ on a nonempty open set by a pure negative direction. Divide $J+U_+c$ as a polynomial in $t$ by $t^2-B(z)$. The remainder has degree at most one in $t$ and vanishes at both roots on that open set. Its coefficients therefore vanish identically. The quotient is a homogeneous linear form by degree. This proves (B.6), including the case of a reducible quadratic cone.
+
+\subt{Repeated curvature can distinguish equal quadratic budgets}
+Let $g=s+x^2+y^2+\tau(x^3-3xy^2)$. Here $H=\mathrm{Id}_2$. For $m=0$ the residual on the unit circle is $\tau\cos(3\theta)$ plus a linear form. The three points at angles $0$, $2\pi/3$, $4\pi/3$ sum to zero and have cubic value $\tau$. Averaging proves a lower bound $|\tau|$, attained with zero tilt. For $m=1$ only a line in the endpoint space remains, so a linear form cancels the cubic on its two unit points. Thus
+\[
+ R_0(h)=\tfrac12 h^2+\tfrac12|\tau|h^3+O(h^4),\qquad R_1(h)=\tfrac12 h^2+O(h^4).
+\]
+An additional measurement can remove a cubic loss while leaving the leading coefficient unchanged.
+
+\subt{A flat direction still contributes}
+For $g=s+x^2+\tau y^3$ and $m=0$, the positive endpoint is simple and the other endpoint is zero. The one-dimensional nullspace contributes the error of approximating $\tau y^3$ by a linear form on $[-1,1]$. The optimum is $|\tau|/4$ because $y^3-3y/4$ has extrema alternating between $\pm1/4$ at $-1,-1/2,1/2,1$. No change in slope can improve the errors at both $1$ and $1/2$. Consequently
+\[
+ R_0(h)=\tfrac12 h^2+\tfrac18|\tau|h^3+O(h^4).
+\]
+
+\subt{Mixed endpoint measurements can strictly improve the correction}
+Take positive and negative coordinates $x,y\in\R^3$. Put
+\[
+ g=s+\|x\|^2-\|y\|^2+x_1^3-y_1^3,\qquad m=1.
+\]
+Here $D=2$ and $s_0=1$. Measuring $x_1-y_1$ in addition to $s$ gives the tangent kernel $L=\{w:w_{+,1}=w_{-,1}\}$. On this space $J$ vanishes. In contrast any direct sum of endpoint subspaces of codimension one leaves one whole three-dimensional endpoint space untouched. Its error is at least $1/4$ by averaging any linear approximant over opposite perpendicular coordinates, reducing the sphere to approximation of $t^3$ on $[-1,1]$. This bound is attained by measuring $x_1$ and tilting the normal to optimize the remaining endpoint. Thus under a restriction to such direct sums and arbitrary normal tilts the best cubic coefficient in the loss is $1/8$, whereas the unrestricted coefficient is zero. The lower bound for varying direct sums follows by (B.4) applied directly on their endpoint pairs.
+
+The mixed direction is forced in this example. More generally replace the cubic by $ax_1^3-by_1^3$ with $ab\ne0$. For any hyperplane $L$ giving zero correction, (B.6) on the pure positive subspace of $L$ says that $ax_1^3$ there is the squared norm times a linear form. The subspace has dimension at least two. A nonzero cube of a linear form cannot have this property. Indeed, in orthonormal coordinates where the form is proportional to the first coordinate, restriction to its kernel forces the other linear form to have the same kernel, and division gives an impossible rank-one formula for the squared norm. Thus the pure positive subspace lies in $x_1=0$, and likewise the pure negative one lies in $y_1=0$. Necessarily $L$ has equation $x_1=\alpha y_1$ for nonzero $\alpha$. On $W(L)$ average over the signs of all perpendicular components at fixed $y_1=t$. Cancellation requires $(a\alpha^3-b)t^3$ plus a linear multiple of $t$ to vanish on a whole interval. The unique choice is $\alpha=\sqrt[3]{b/a}$, which indeed works. Here $O=I=\{0\}$, so the tangent kernel is exactly this hyperplane for the fixed construction. Moreover every asymptotically optimal sequence through order three has this limiting tangent kernel by the lower bound and compactness argument.
+
+\subt{A finite separation without asymptotic constants}
+For $a=b=1$, let $R_{\mathrm{split}}(h)$ denote the infimum with one tangent measurement supported in a single endpoint space and one additional arbitrary affine measurement. Write $R_{\mathrm{mix}}(h)$ for the best loss with the fixed measurements $s$ and $x_1-y_1$. Then for $0<h\le1/16$,
+\begin{equation}
+ h^2\le R_1(h)\le R_{\mathrm{mix}}(h)\le h^2+\tfrac98 h^4<h^2+\tfrac3{25}h^3\le R_{\mathrm{split}}(h).\tag{B.7}
+\end{equation}
+For the universal lower bound, the kernel of any two measurements intersects each three-dimensional pure tangent space nontrivially. Choose one tangent point of norm $h$ on each intersection, with sign making its cubic contribution favorable. Both points share observations and their two margins are at least $h^2$.
+
+For the mixed upper bound write the tangent points as $h(X_+,X_-)$ and $h(Y_+,Y_-)$, each scaled pair in the unit ball. Use $x_+,x_-,y_+,y_-$ for their first coordinates in the respective blocks. Put $z=\|X_-\|^2+\|Y_+\|^2$. The quadratic difference in scaled coordinates is at most $2-2z$. The observation implies $x_++y_-=x_-+y_+$. Factoring the difference of the two sums of cubes, and using $0\le u^2-uv+v^2\le3$ on the unit square $[-1,1]^2$, gives
+\[
+ |x_+^3+y_-^3-x_-^3-y_+^3|\le3|x_-+y_+|\le3\sqrt{2z}.
+\]
+The normal terms cancel. Half the score range bounds the loss, and $-2z+3h\sqrt{2z}\le9h^2/4$.
+
+For the split lower bound we can assume loss at most $h^2+h^3$. A unit kernel direction with normal component $t$ gives loss at least $h|t|-h^2-h^3$ on its antipodes. Hence $|t|\le(2+2h)h$ and the kernel is a graph of slope $\ell$ with $\|\ell\|\le3h$ on the split tangent kernel. We can take the observations independent by adding one if needed. Take any two pure endpoint unit vectors $X,Y$ in that tangent kernel, positive and negative respectively. Use tangent arguments $rX,rY$ and balance the normal coordinates so the scores are opposite, with normal difference $r\ell(X-Y)$. Each normal coordinate has magnitude at most $r^3+r|\ell(X-Y)|/2$, since the quadratic terms cancel in their sum.
+
+First take $r=h\sqrt{1-9h^2}$. Both heights are at most $3h^2$ by $\|X-Y\|=\sqrt2$ and $h\le1/16$, so the points lie in the ball. Reflecting the pair of tangent arguments and balancing again gives, with $U=T(X)-T(Y)$,
+\[
+ h^2+h^3\ge r^2+\tfrac12\bigl|r^3U+r\ell(X-Y)\bigr|.
+\]
+Since $|U|\le2$, this implies $|\ell(X-Y)|\le(4+18h)h^3/r\le6h^2$ for all these pairs. Repeat with $\rho=h\sqrt{1-16h^4}$. The new heights are at most $4h^3$ by the improved estimate. The untouched endpoint has best uniform linear error $1/4$, and the other endpoint cannot decrease the maximum because its residual is odd. Thus the loss is at least
+\[
+ \rho^2+\tfrac18\rho^3\ge h^2+h^3\left(\frac{1-32h^4}{8}-16h^3\right)\ge h^2+\tfrac3{25}h^3.
+\]
+This proves (B.7). The separation holds even when the normal tilt in the split scheme is chosen anew for each radius.
+
+\subt{The optimal fourth-order coefficient for the mixed family}
+For arbitrary fixed $ab\ne0$ in the mixed example, put $k=\sqrt[3]{a/b}$, $t_*=\min(1,1/|k|)$. Even with radius-dependent observations,
+\begin{equation}
+ \boxed{\,R_1(h)=h^2+\tfrac9{16}t_*^4(a^2+b^2k^4)h^4+O(h^5).\,}\tag{B.8}
+\end{equation}
+Thus for $a=b=1$ the mixed upper bound in (B.7) has the sharp fourth-order constant $9/8$. This also illustrates why a general next coefficient cannot come solely from the quartic Taylor term of the teacher.
+
+\emph{Upper bound.} Use $s$ and $x_1-y_1/k$. As in (B.7) take scaled tangent pairs $X,Y$. Let $p=Y_{+,1}$, $r=X_{-,1}$, and $t=X_{+,1}-p$, so $Y_{-,1}=r-kt$. The difference of cubic terms is exactly
+\begin{equation}
+ a\bigl[(p+t)^3-p^3\bigr]-b\bigl[r^3-(r-kt)^3\bigr]=3t^2(ap+bk^2r)+3t(ap^2-bkr^2).\tag{B.9}
+\end{equation}
+The quadratic difference is at most $2-2(p^2+r^2)$. Also $|t|\le t_*+O(|p|+|r|)$ by the two bounds $|t|\le1+|p|$ and $|kt|\le1+|r|$. Writing $z=\sqrt{p^2+r^2}$, the score difference divided by $h^2$ is at most
+\[
+ 2-(2-O(h))z^2+3ht_*^2\sqrt{a^2+b^2k^4}\,z.
+\]
+Maximizing over $z$ and halving proves the upper bound.
+
+\emph{Lower bound.} Take kernels within $h^5$ of the infimum. By the uniqueness argument following (B.6), their tangent hyperplanes approach $x_1-y_1/k=0$. Write these hyperplanes as $K_h=\{(x,y):n_x\cdot x+n_y\cdot y=0\}$, with $(n_x,n_y)\to(e_1,-e_1/k)$. Define $k_h=-n_{x,1}/n_{y,1}\to k$. The graph kernel can be written as $(w,h\eta_h(w))$ for $w\in K_h$, using $\gamma=1$. Here $\|\eta_h\|=O(h)$ by Step 4 since $O=I=\{0\}$ and $L=K_h$. Equations (B.3) and (B.4), now with $q=0$ and upper bound $2R/h^2\le2+O(h^2)$, imply
+\[
+ |\eta_h(w)+hJ(w)|=O(h^2)\qquad(w\in W(K_h)).
+\]
+Choose unit vectors $u\perp e_1,n_x$ and $v\perp e_1,n_y$ in the respective three-dimensional blocks. For $t=t_*/2$ and $t_*/4$ take
+\[
+ w_+=te_1\pm\sqrt{1-t^2}\,u,\qquad w_-=k_hte_1\pm\sqrt{1-k_h^2t^2}\,v.
+\]
+These lie in the balanced set for all four independent signs. Averaging gives
+\[
+ \bigl|t\eta_h((e_1,k_he_1))+h(a-bk_h^3)t^3\bigr|=O(h^2).
+\]
+Dividing by $t$ and subtracting the two equations proves $k_h=k+O(h)$ because $bk^2\ne0$.
+
+Now let $t=t_*-Mh$ with $M$ a sufficiently large fixed constant and choose
+\[
+ p=\tfrac43 hat_*^2,\qquad r=\tfrac34 hbk^2t_*^2.
+\]
+For each $\sigma=\pm1$, use scaled tangent points with blocks
+\begin{align*}
+ X_+&=(p+\sigma t)e_1\pm\sqrt{1-r^2-(p+\sigma t)^2}\,u, & X_-&=re_1,\\
+ Y_+&=pe_1, & Y_-&=(r-\sigma k_ht)e_1\pm\sqrt{1-p^2-(r-\sigma k_ht)^2}\,v.
+\end{align*}
+Both square roots exist for small $h$ by $k_h=k+O(h)$ and the choice of $M$. The two perpendicular signs are independent. Each point has unit length and $X-Y\in K_h$. The quadratic difference is $2-2(p^2+r^2)$ and the quadratic sum is $2(p^2-r^2)$. Average over all eight sign choices. The average of $X-Y$ is zero. In the cubic difference the terms odd in $\sigma$ vanish, leaving $3t^2(ap+bk_h^2r)$, by the expansion in (B.9) before using $a=bk^3$.
+
+Use physical tangent arguments $h(1-M_0h^4)X$, $h(1-M_0h^4)Y$ and balance the two scores exactly. The prescribed normal difference is $O(h^3)$ by the bound on $\eta_h$ and the normal sum is $O(h^3)$ by the quadratic sum and bounded cubic. Thus a fixed sufficiently large $M_0$ makes every pair feasible. The linear normal difference averages to zero and shrinking costs $O(h^4)$ in scaled units. At least one pair now gives
+\[
+ \frac{2R}{h^2}\ge2-2(p^2+r^2)+3ht^2(ap+bk_h^2r)-O(h^4)=2+\tfrac98 h^2t_*^4(a^2+b^2k^4)+O(h^3).
+\]
+This proves (B.8) for the infimum as well.
+
+\subt{The fourth-order remainder cannot be discarded}
+For $g=s+\|x\|^2$ in tangent dimension $d$ and every $m<d$,
+\[
+ R_m(h)=\sqrt{1+h^2}-1=\tfrac12 h^2-\tfrac18 h^4+O(h^6).
+\]
+Put $r=\sqrt{1+h^2}-1$ so $h^2-r^2=2r$. Observing $s$ and declaring positive for $s\ge-r$ incurs at most $r$, since below that threshold $s+\|x\|^2\le s+h^2-s^2\le r$. For any admissible observations take a nonzero kernel direction. If it is purely normal then the two normal points at $\pm r$ give the lower bound. Otherwise orient and scale the direction as $(p,t)$ with $\|p\|=1$, $t\ge0$. Start at $(0,-r)$ and move along it until the tangent length is $\sqrt{2r}$ or the normal height reaches $r$, whichever comes first. The endpoint is inside the ball, has score at least $r$ and shares observations with the starting score $-r$. This proves exactness.
+
+\section*{B.5. Interpretation and limits}
+The leading quadratic loss is a spectral interval problem. Its first correction reduces to fitting linear forms on the endpoint spaces of the minimizing intervals. It can discriminate between tied budgets, and optimizing only among eigenvector subsets can miss an improvement. The expansion is local for a fixed teacher. In particular, spectral gaps enter the constants, so this is not a uniform estimate along families with coalescing eigenvalues. The result gives no general fourth-order coefficient, finite-radius deployment guarantee or inference-time estimate.
+
+\textbf{Reproducibility.} Run \code{python -B higher_order/cubic.py} from the repository root with Python 3 and assertions enabled, and compare the output with \code{higher_order/cubic.txt}. It checks rational hyperplanes by exact cubic coefficient matching, the constants of (B.7), the fourth-order sign averages and the polynomial test identities. These finite checks supplement the proofs. The case in which the leading quadratic term vanishes, and higher leading orders, are treated in Appendix F. The proof above rederives the quadratic criterion of page 4 and the needed loss reduction. It uses no empirical data or unverified external theorem about optimal neural compression.

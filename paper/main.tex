@@ -10,8 +10,8 @@
 \hypersetup{colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal,pdftitle={Decision boundaries under linear compression},pdfauthor={Gabriel Magalhães Nunes Guimarães}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\small\color{navy}Decision boundaries under linear compression}
-\fancyhead[R]{\sffamily\small\color{teal}Research note\quad/\quad 28 December 2026}
-\fancyfoot[L]{\sffamily\small\color{muted}Preprint\quad$\cdot$\quad Version 1.0.0}
+\fancyhead[R]{\sffamily\small\color{teal}Research note\quad/\quad 29 December 2026}
+\fancyfoot[L]{\sffamily\small\color{muted}Preprint\quad$\cdot$\quad Version 1.1.0}
 \fancyfoot[R]{\sffamily\color{navy}\thepage}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
@@ -30,7 +30,7 @@
 \titlep{RESEARCH NOTE \quad / \quad 01}{Decision boundaries under linear compression}
 {\large\sffamily\color{muted}Exact rigidity, sharp local regret and hidden-layer distillation}
 \par\vspace{2pt}
-{\sffamily\small\color{muted}Gabriel Magalhães Nunes Guimarães\quad$\cdot$\quad ORCID \href{https://orcid.org/0000-0001-6289-2233}{0000-0001-6289-2233}\quad$\cdot$\quad Version 1.0.0}
+{\sffamily\small\color{muted}Gabriel Magalhães Nunes Guimarães\quad$\cdot$\quad ORCID \href{https://orcid.org/0000-0001-6289-2233}{0000-0001-6289-2233}\quad$\cdot$\quad Version 1.1.0}
 
 \subt{How many projections are enough?}
 Suppose a classifier sees its input through a small number of linear measurements. We ask how much of the teacher's decision it can preserve and how the answer changes if one requires exact agreement. Three different experiments are needed because exact functional equality, worst-case loss over a neighborhood and agreement on a test set have different quantifiers.
@@ -50,7 +50,7 @@ Hidden blocks & Fifteen trained ReLU networks admit a compact approximation with
 \end{tabular}
 
 \subt{How to read the evidence}
-The local argument is proved on pages 3--5. Page 2 gives the algebraic statements and proof outline, with a complete argument in the supplement. Pages 6--8 separate floating-point spectra from finite bounds. Pages 9--12 report a distinct experiment on trained networks. All numerical results use the small Digits dataset [6]. The paper claims neither priority nor external validation.
+The local argument is proved on pages 3--5. Page 2 gives the algebraic statements and proof outline, with a complete argument in the supplement. Pages 6--8 separate floating-point spectra from finite bounds. Pages 9--12 report a distinct experiment on trained networks. All numerical results use the small Digits dataset [6]. The paper claims neither priority nor external validation. Page 15 states the cubic correction to the positive quadratic loss, proved in Appendix B; Appendix F treats higher leading orders when the quadratic term vanishes.
 
 \titlep{EXACT DECISIONS \quad / \quad 02}{When rational comparisons must keep their width}
 Let $g=F_a-F_b=d+\sum_{i=1}^n f_i(t_i)$, $t_i=a_i^\top x+b_i$. Each $f_i=Q_i/D_i$ is nonconstant, reduced, strictly proper, with real coefficients, monic denominator and no real pole. On a real open ball, both classes beat all others and each wins strictly somewhere. A finite sign tree has fixed output labels at its leaves. Exactness means agreement at every unique winner.
@@ -347,4 +347,36 @@ Use stratified split seeds 31109 and 31110. The ReLU seeds are 11, 29, 47, 71 an
 
 [6] \href{https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html}{Scikit-learn, load\_digits}. The 1,797 examples are from the UCI optical recognition of handwritten digits dataset. The packaged scripts load them locally.
 }
+\titlep{MATHEMATICAL SUPPLEMENT \quad / \quad 15}{Beyond the quadratic coefficient}
+\subt{When a positive leading term admits a cubic correction}
+Retain the fixed affine observation model of Theorem 1. The observations may depend on $h$. Assume $g$ is $C^4$ at a regular tie with gradient $\gamma n$, where $\gamma>0$ and $n$ is the unit normal. Let $H$ be the tangential half Hessian and $Q(u)=u^\top Hu$. For $m<\operatorname{rank} H$ write
+\[
+ T(u)=\tfrac16 D^3g(0)[u,u,u]-Q(u)\gamma^{-1}D^2g(0)[u,n].
+\]
+The mixed derivative enters because $Q+T$ is the expansion of the scaled boundary graph.
+
+For each minimizing interval $[-\mu,\lambda]$ from Theorem 1 put $\Lambda=\lambda+\mu=2C_m$. Write $O$ for the eigenspaces strictly outside the interval and $E_+,E_-$ for the eigenspaces at its right and left endpoints, respectively. In $E_+\oplus E_-$ choose any subspace $L$ of codimension $m-\dim O$. For $w\in L$ write $w=w_++w_-$. Define $W(L)$ by imposing $\|w_\pm\|\le1$ with equality on every nonzero endpoint. At a zero endpoint use the entire unit ball in the nullspace.
+
+\boxtext{\textbf{Cubic refinement.} The minimum below is attained, and
+\[
+ R_m(h)=\tfrac12 \Lambda h^2+\tfrac12 C h^3+O(h^4),\qquad
+ C=\min_{[-\mu,\lambda],L,c\in L^*}
+ \max_{w\in W(L)} |T(w_+)+T(w_-)+c(w)|.
+\]
+The minimum uses all optimal intervals. The subspace may mix endpoints. In particular the cubic correction is nonnegative.}
+
+Here $\Lambda$ is the optimal spectral interval length of Theorem 1, written $d_m=2C_m$ on page 6 and denoted $D$ in Appendix B. The proof, including repeated eigenvalues and several minimizing intervals, is given in Appendix B.
+
+\subt{A case requiring both blocks}
+For $x,y\in\mathbb R^3$ take
+$g=s+\|x\|^2-\|y\|^2+x_1^3-y_1^3$. Two measurements give
+\[
+ R_1(h)=h^2+\tfrac98 h^4+O(h^5).
+\]
+Observing $s$ and $x_1-y_1$ gives loss at most $h^2+9h^4/8$. Requiring one pure tangent observation on only one block gives loss at least $h^2+3h^3/25$ for $0<h\le1/16$. This example does not determine a general fourth-order coefficient.
+
+\subt{Proofs and scope}
+Appendix B proves the cubic refinement and treats the balanced-pair argument, multiplicities, an algebraic test for vanishing correction and the fourth-order example above. Appendix F treats the leading term when the quadratic loss vanishes, including higher leading orders, and gives a sharp finite degree cutoff for algebraic boundaries. The two appendices consolidate the proof supplements labeled Appendix B and Appendix F in the earlier working manuscript, with their internal section and equation numbers kept. The checker \code{higher_order/cubic.py} tests identities and explicit constants. The asymptotic conclusions require the analytical arguments. All estimates refer to a fixed crossing and the original margin scale.
+\input{appendixB}
+\input{appendixF}
 \end{document}

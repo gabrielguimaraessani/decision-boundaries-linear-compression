@@ -2,19 +2,19 @@ cff-version: 1.2.0
 message: "Please cite the accompanying preprint when using the note, code or data."
 type: software
 title: "Decision boundaries under linear compression"
-version: "1.0.0"
-date-released: 2026-12-28
+version: "1.1.0"
+date-released: 2026-12-29
 authors:
   - family-names: "Guimarães"
     given-names: "Gabriel Magalhães Nunes"
     orcid: "https://orcid.org/0000-0001-6289-2233"
 license: CC-BY-4.0
 repository-code: "https://github.com/gabrielguimaraessani/decision-boundaries-linear-compression"
-doi: "10.5281/zenodo.25728913"
+doi: "10.5281/zenodo.25728912"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25728913"
-    description: "Version DOI for release v1.0.0 on Zenodo"
+    description: "Previous version DOI for release v1.0.0 on Zenodo; the version DOI for v1.1.0 is pending"
   - type: doi
     value: "10.5281/zenodo.25728912"
     description: "Concept DOI representing all versions on Zenodo"
@@ -38,10 +38,10 @@ preferred-citation:
       orcid: "https://orcid.org/0000-0001-6289-2233"
   title: "Decision boundaries under linear compression"
   year: 2026
-  version: "1.0.0"
-  notes: "Research note with reproducible experiments."
-  url: "https://doi.org/10.5281/zenodo.25728913"
-  doi: "10.5281/zenodo.25728913"
+  version: "1.1.0"
+  notes: "Research note with reproducible experiments. The DOI identifies the concept (all versions); the version DOI for v1.1.0 is pending. Previous version v1.0.0 DOI: 10.5281/zenodo.25728913."
+  url: "https://doi.org/10.5281/zenodo.25728912"
+  doi: "10.5281/zenodo.25728912"
 references:
   - type: unpublished
     authors:
