@@ -8,7 +8,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25728912.svg)](https://doi.org/10.5281/zenodo.25728912)
 
-The Zenodo version DOI for v1.1.0 is pending. Concept DOI (all versions): [10.5281/zenodo.25728912](https://doi.org/10.5281/zenodo.25728912). Previous version (v1.0.0) DOI: [10.5281/zenodo.25728913](https://doi.org/10.5281/zenodo.25728913). Previous Zenodo record: https://zenodo.org/records/25728913
+This version (v1.1.0) is archived on Zenodo. Version DOI (v1.1.0): [10.5281/zenodo.25764442](https://doi.org/10.5281/zenodo.25764442) ([Zenodo record](https://zenodo.org/records/25764442)). Concept DOI (all versions): [10.5281/zenodo.25728912](https://doi.org/10.5281/zenodo.25728912). Previous version (v1.0.0) DOI: [10.5281/zenodo.25728913](https://doi.org/10.5281/zenodo.25728913). Previous Zenodo record: https://zenodo.org/records/25728913
 
 Version 1.1.0 adds the cubic correction to the positive quadratic local loss and consolidates the full higher-order proofs as Appendix B (the cubic correction) and Appendix F (higher leading orders and a finite degree cutoff for algebraic boundaries) on pages 15--31. Pages 1--14 keep the content and layout of v1.0.0, apart from the version label, the date and one reading pointer on page 1. See [CHANGELOG.md](CHANGELOG.md).
 

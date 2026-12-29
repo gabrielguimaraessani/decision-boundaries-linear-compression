@@ -9,7 +9,7 @@
 - Removed working-draft labels and references to unpublished companion notes; cross-references now point to pages and appendices of this preprint.
 - Pages 1-14 keep the content and layout of v1.0.0, apart from the version label, the date (29 December 2026) and one reading pointer on page 1. The preprint now has 31 pages.
 - The data, certificates, figures, trained models and the standalone CPU inference demo `digits-quadratic-cpu` are unchanged from v1.0.0.
-- Previous version v1.0.0: [10.5281/zenodo.25728913](https://doi.org/10.5281/zenodo.25728913). Concept DOI (all versions): [10.5281/zenodo.25728912](https://doi.org/10.5281/zenodo.25728912). The version DOI for v1.1.0 is pending.
+- Version DOI (v1.1.0): [10.5281/zenodo.25764442](https://doi.org/10.5281/zenodo.25764442) ([Zenodo record](https://zenodo.org/records/25764442)). Previous version v1.0.0: [10.5281/zenodo.25728913](https://doi.org/10.5281/zenodo.25728913). Concept DOI (all versions): [10.5281/zenodo.25728912](https://doi.org/10.5281/zenodo.25728912).
 
 ## [1.0.0] - 2026-12-28
 
